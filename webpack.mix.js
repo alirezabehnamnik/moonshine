@@ -11,6 +11,10 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/js/app.js', 'public/js')
+mix.js([
+      'resources/js/app.js',
+      'node_modules/select2/dist/js/select2.min.js',
+      'node_modules/select2/dist/js/i18n/fa.js',
+    ], 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
     .sourceMaps();
