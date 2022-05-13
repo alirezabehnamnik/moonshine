@@ -1,4 +1,10 @@
 {
     "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css"
+    "/css/app.css": "/css/app.css",
+    "/img/aboutus.png": "/img/aboutus.png",
+    "/img/logo.png": "/img/logo.png",
+    "/img/s1.jpg": "/img/s1.jpg",
+    "/img/s2.jpg": "/img/s2.jpg",
+    "/img/s3.jpg": "/img/s3.jpg",
+    "/img/spacer.png": "/img/spacer.png"
 }

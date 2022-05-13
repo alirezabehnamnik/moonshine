@@ -3,9 +3,135 @@
 
 // Variables
 @import 'variables';
+@import '~jquery-ui/themes/base/all.css';
 
 // Bootstrap
 // @import '~bootstrap/scss/bootstrap';
 @import '~bootstrap/dist/css/bootstrap.rtl.min.css';
 
 @import '~select2/dist/css/select2.min';
+
+@import "@fortawesome/fontawesome-free/scss/fontawesome";
+@import "@fortawesome/fontawesome-free/scss/regular";
+@import "@fortawesome/fontawesome-free/scss/solid";
+@import "@fortawesome/fontawesome-free/scss/brands";
+
+@font-face{
+    font-family:'ISans';
+    src:url("../fonts/isans/IRANSansWeb.eot?#")
+    format("eot"),url("../fonts/isans/IRANSansWeb.woff")
+    format("woff"),url("../fonts/isans/IRANSansWeb.ttf")
+    format("truetype");
+}
+
+body {
+  font-family: 'ISans' !important;
+  background: #263238;
+  color: #fff;
+}
+
+.navbar-custom {
+    background: rgb(0 0 0 / 40%);
+}
+
+.carousel-item {
+  height: 100vh;
+  min-height: 350px;
+  background: no-repeat center center scroll;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+
+.vr {
+    min-height: 0.5em;
+}
+
+.cart-icon {
+  color: #FFF;
+  padding: 5px 20px;
+}
+
+.nav-link.active {
+    background: rgb(0 0 0 / 70%);
+    border-radius: 100px;
+    padding: 10px 15px !important;
+}
+
+.dropdown-menu-dark {
+    background-color: rgb(48 48 48 / 70%);
+}
+
+.btn-pred {
+    color: #fff;
+    background-color: #89000d;
+    border-color: #89000d;
+}
+
+.btn-pred:hover {
+  color: #fff;
+  background-color: #400006;
+  border-color: #400006;
+}
+
+.btn-custom {
+    border-radius: 100px;
+    padding: 7px 25px;
+}
+
+.box {
+  background: #192023;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 0px 2px 4px rgb(0 0 0 / 5%), 0px 2px 4px rgb(0 0 0 / 10%);
+  position: relative;
+
+  & .icon {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 22px;
+    border-radius: 100%;
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    top: -30px;
+    margin: auto;
+    left: 0;
+    right: 0;
+  }
+
+  & .title {
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  & .button {
+    text-align: center;
+    margin-top: 25px;
+  }
+}
+
+.spacer {
+  background: url(/img/spacer.png) center center no-repeat;
+  background-attachment: fixed;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  position: relative;
+}
+
+.info-box {
+  position: relative;
+  z-index: 10;
+}
+
+.blackout {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  background: #000;
+  opacity: 0.5;
+  top: 0;
+  right: 0;
+  z-index: 9;
+}

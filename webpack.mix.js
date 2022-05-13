@@ -17,4 +17,5 @@ mix.js([
       'node_modules/select2/dist/js/i18n/fa.js',
     ], 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
+    .copy('resources/img', 'public/img')
     .sourceMaps();
