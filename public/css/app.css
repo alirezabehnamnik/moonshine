@@ -12515,7 +12515,7 @@ readers do not read off random characters that represent icons */
 }
 body {
   font-family: "ISans" !important;
-  background: rgb(26, 26, 29);
+  background: #1a1a1d;
   color: #9f9f9f;
 }
 
@@ -12526,6 +12526,10 @@ a {
 
 a:hover {
   color: #df3e3e;
+}
+
+li {
+  list-style: none;
 }
 
 hr.v2 {
@@ -12699,15 +12703,10 @@ hr.v2 {
   color: #5865f2;
 }
 
-.footer {
-  background-color: #222222;
-  padding: 10px;
-}
-
 .main {
   position: relative;
   z-index: 1040;
-  background: rgb(26, 26, 29);
+  background: #1a1a1d;
   padding-top: 60px;
 }
 
@@ -12764,4 +12763,63 @@ p.text {
 .dl-btn:hover {
   box-shadow: inset -400px 0px 0px #ff3b3b;
   color: rgba(0, 0, 0, 0.7) !important;
+}
+
+.footer {
+  background-color: #222222;
+  padding: 20px;
+  width: 85%;
+  position: relative;
+  right: 0;
+  left: 0;
+  margin: auto;
+  margin-bottom: 45px;
+  border-radius: 10px;
+}
+
+.circle-icon {
+  background: #ffc0c0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 100px;
+  vertical-align: middle;
+  padding: 30px;
+}
+
+.back-to-top {
+  position: absolute;
+  left: 5px;
+  width: 75px;
+  top: 15px;
+}
+
+.footer-title {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5px;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.footer-title span {
+  border-bottom: 2px solid #ff3b3b;
+  padding: 3px 15px;
+}
+
+.cp {
+  background: #1a1a1d;
+  padding: 10px;
+  border-radius: 100px;
+  text-align: center;
+}
+
+.footer-list a {
+  color: #9f9f9f;
+}
+.footer-list li {
+  line-height: 2.5em;
+}
+
+.footer-list a:hover {
+  color: #ff3b3b;
 }
