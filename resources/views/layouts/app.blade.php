@@ -20,7 +20,7 @@
 </head>
 <body>
     <div id="app">
-        <nav class="navbar navbar-expand-md sticky-top navbar-dark shadow-sm navbar-custom">
+        <nav class="navbar navbar-expand-md fixed-top navbar-dark shadow-sm navbar-custom">
             <div class="container-fluid">
                 <a class="navbar-brand" href="{{ url('/') }}">
                     <img src="{{asset('img/logo.png')}}" width="64px" alt="">
@@ -34,16 +34,16 @@
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
                       <li class="nav-item">
-                        <li class="nav-item">
-                          <a class="nav-link {{Route::is('home') ? 'active' : ''}}" href="{{route('home')}}"> صفحه اصلی </a>
-                        </li>
-                          <a class="nav-link" href="{{route('home')}}"> صفحه اصلی </a>
+                        <a class="nav-link {{Route::is('home') ? 'active' : ''}}" href="{{route('home')}}"> <i class="fas fa-home" aria-hidden="true"></i> صفحه اصلی </a>
                       </li>
                       <li class="nav-item">
-                          <a class="nav-link" href="{{route('home')}}"> صفحه اصلی </a>
+                          <a class="nav-link" href="{{route('home')}}"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> فروشگاه </a>
                       </li>
                       <li class="nav-item">
-                          <a class="nav-link" href="{{route('home')}}"> صفحه اصلی </a>
+                          <a class="nav-link" href="{{route('home')}}"> <i class="fas fa-download" aria-hidden="true"></i> دانلود ها </a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="{{route('home')}}"> <i class="fas fa-newspaper" aria-hidden="true"></i> آموزش  </a>
                       </li>
                     </ul>
 
@@ -89,27 +89,18 @@
             </div>
         </nav>
 
+        <div class="sidebar">
+          asd
+        </div>
+
         @yield('content')
+
         <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
+
+        <div class="footer">
+            <span> © تمامی حقوق محفوظ است. طراحی توسط <a href="#"> MoonShine RP </a> </span>
+        </div>
+
     </div>
 </body>
 </html>
