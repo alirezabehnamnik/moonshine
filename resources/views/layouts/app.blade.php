@@ -11,6 +11,7 @@
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
+
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
@@ -89,9 +90,7 @@
             </div>
         </nav>
 
-        <div class="sidebar">
-          asd
-        </div>
+        @include('sidebar')
 
         @yield('content')
 
@@ -136,16 +135,10 @@
                   <li> <a href="#"> <i class="fab fa-steam" aria-hidden="true"></i> استیم دی بی </a> </li>
                 </ul>
               </div>
-              <div class="col-md-2">
-                <div class="footer-title">
-                  <span> نماد ها </span>
-                </div>
+              <div class="offset-md-6 col-md-2 mt-4">
                 <div class="text-center">
                   <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
                 </div>
-              </div>
-              <div class="offset-md-2 col-md-4">
-                <img src="{{asset('img/logo.png')}}" width="192px" alt="">
               </div>
             </div>
             <br>

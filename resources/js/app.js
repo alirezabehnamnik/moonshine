@@ -1,7 +1,9 @@
-require('./bootstrap');
-
 import $ from 'jquery';
 window.$ = window.jQuery = $;
+
+require('../../node_modules/bootstrap/dist/js/bootstrap')
+
+
 
 jQuery(document).ready(function($){
     $(window).on('scroll', function(){
@@ -11,7 +13,12 @@ jQuery(document).ready(function($){
         else
         {
             $('.sidebar').removeClass('show-side');
-            //or use $('.menu').removeClass('addclass');
         }
  });
+});
+
+$(document).ready(function() {
+    $('[data-toggle=stooltip]').tooltip({
+      placement: 'right'
+    });
 });

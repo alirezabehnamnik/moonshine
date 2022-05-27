@@ -3,6 +3,7 @@
 
 // Variables
 @import 'variables';
+@import 'sidebar';
 @import '~jquery-ui/themes/base/all.css';
 
 // Bootstrap
@@ -11,10 +12,10 @@
 
 @import '~select2/dist/css/select2.min';
 
-@import "@fortawesome/fontawesome-free/scss/fontawesome";
-@import "@fortawesome/fontawesome-free/scss/regular";
-@import "@fortawesome/fontawesome-free/scss/solid";
-@import "@fortawesome/fontawesome-free/scss/brands";
+@import "~@fortawesome/fontawesome-free/scss/fontawesome";
+@import "~@fortawesome/fontawesome-free/scss/regular";
+@import "~@fortawesome/fontawesome-free/scss/solid";
+@import "~@fortawesome/fontawesome-free/scss/brands";
 
 @font-face{
     font-family:'ISans';
@@ -37,6 +38,10 @@ a {
 
 a:hover {
     color: #df3e3e;
+}
+
+.tooltip {
+  font-family: "ISans" !important;
 }
 
 li {
@@ -86,22 +91,7 @@ hr.v2 {
   position: relative;
 }
 
-.nav-item::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 0;
-  height: 100%;
-  border-bottom: 3px solid $red-color;
-  transition: 0.2s all linear;
-  z-index: -1;
-  right: 0;
-  left: 0;
-  margin: auto;
-}
-.nav-item:hover::after {
-  width: 90%;
-}
+
 
 .dropdown-menu-dark {
     background-color: rgb(48 48 48 / 70%);
@@ -233,25 +223,6 @@ hr.v2 {
   z-index: 1040;
   background: $bg-color;
   padding-top: 60px;
-}
-
-.sidebar {
-    position: fixed;
-    width: 75px;
-    background: rgb(61 61 68 / 80%);
-    height: 90vh;
-    z-index: 1050;
-    right: -75px;
-    transition: all 0.4s ease-in-out;
-    top: 0;
-    bottom: 0;
-    margin: auto;
-    border-radius: 12px;
-    padding: 10px;
-}
-
-.show-side {
-  right: 20px !important;
 }
 
 .section-title {
