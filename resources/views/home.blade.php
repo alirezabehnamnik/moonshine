@@ -1,46 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-
 <!-- Slider -->
-<div id="carouselSlider" class="carousel slide" data-bs-touch="true" data-bs-ride="carousel">
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carouselSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
-  </div>
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="{{asset('img/s1.jpg')}}" class="d-block w-100" alt="...">
-      <div class="carousel-caption d-none d-md-block">
-        <h5>First slide label</h5>
-        <p>Some representative placeholder content for the first slide.</p>
-      </div>
-    </div>
-    <div class="carousel-item">
-      <img src="{{asset('img/s2.jpg')}}" class="d-block w-100" alt="...">
-      <div class="carousel-caption d-none d-md-block">
-        <h5>Second slide label</h5>
-        <p>Some representative placeholder content for the second slide.</p>
-      </div>
-    </div>
-    <div class="carousel-item">
-      <img src="{{asset('img/s3.jpg')}}" class="d-block w-100" alt="...">
-      <div class="carousel-caption d-none d-md-block">
-        <h5>Third slide label</h5>
-        <p>Some representative placeholder content for the third slide.</p>
-      </div>
-    </div>
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselSlider" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselSlider" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
+<div class="owl-carousel owl-theme">
+  <div class="slider-item"> <img src="{{asset('img/s1.png')}}"> </div>
+  <div class="slider-item"> <img src="{{asset('img/s2.png')}}"> </div>
+  <div class="slider-item"> <img src="{{asset('img/s3.png')}}"> </div>
 </div>
+<img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg)" alt="">
 
 <div class="main">
   <!-- Boxes  -->
@@ -59,7 +26,7 @@
           <span> تست تست تست تست تست تست تست تست تست تست </span>
 
           <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> مشاهده </a>
+            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
           </div>
         </div>
       </div>
@@ -76,7 +43,7 @@
           <span> تست تست تست تست تست تست تست تست تست تست </span>
 
           <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> مشاهده </a>
+            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
           </div>
         </div>
       </div>
@@ -93,7 +60,7 @@
           <span> تست تست تست تست تست تست تست تست تست تست </span>
 
           <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> مشاهده </a>
+            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
           </div>
         </div>
       </div>
@@ -110,7 +77,7 @@
           <span> تست تست تست تست تست تست تست تست تست تست </span>
 
           <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> مشاهده </a>
+            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
           </div>
         </div>
       </div>
@@ -167,7 +134,7 @@
             </div>
 
             <div class="button">
-              <a href="#" class="btn btn-custom btn-green" style="padding-right: 40px; padding-left: 40px;"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> خرید </a>
+              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
             </div>
           </div>
         </div>
@@ -191,7 +158,7 @@
             </div>
 
             <div class="button">
-              <a href="#" class="btn btn-custom btn-green" style="padding-right: 40px; padding-left: 40px;"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> خرید </a>
+              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
             </div>
           </div>
         </div>
@@ -215,7 +182,31 @@
             </div>
 
             <div class="button">
-              <a href="#" class="btn btn-custom btn-green" style="padding-right: 40px; padding-left: 40px;"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> خرید </a>
+              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <div class="box shop">
+          <div class="thumbnail">
+            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
+          </div>
+          <div class="body">
+            <div class="title">
+              <span> خانه </span>
+            </div>
+            <hr class="v2">
+            <span> تست تست تست تست تست تست تست تست تست تست 2222</span>
+
+            <div class="price">
+              <span style="text-decoration:line-through"> 10,000 تومان </span>
+              <br>
+              <span style="color: #ff5858;"> 8,000 تومان </span>
+            </div>
+
+            <div class="button">
+              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
             </div>
           </div>
         </div>
@@ -239,7 +230,7 @@
             </div>
 
             <div class="button">
-              <a href="#" class="btn btn-custom btn-green" style="padding-right: 40px; padding-left: 40px;"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> خرید </a>
+              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
             </div>
           </div>
         </div>
@@ -263,31 +254,7 @@
             </div>
 
             <div class="button">
-              <a href="#" class="btn btn-custom btn-green" style="padding-right: 40px; padding-left: 40px;"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> خرید </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست </span>
-
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green" style="padding-right: 40px; padding-left: 40px;"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> خرید </a>
+              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
             </div>
           </div>
         </div>
@@ -302,7 +269,7 @@
   <div class="container-fluid pt-4" style="background: #222;">
     <div class="row">
       <div class="col-md-4 text-center">
-        <img src="{{asset('img/aboutus2.png')}}" width="300px" alt="">
+        <img src="{{asset('img/aboutus.png')}}" width="400px" alt="">
       </div>
       <div class="col-md-8" style="padding: 35px;">
         <h2 class="text-right" style="color: #ff3b3b;"> درباره ما </h2>

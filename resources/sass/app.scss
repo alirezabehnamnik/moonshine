@@ -6,9 +6,15 @@
 @import 'sidebar';
 @import '~jquery-ui/themes/base/all.css';
 
-// Bootstrap
-// @import '~bootstrap/scss/bootstrap';
+// RTL Bootstrap
 @import '~bootstrap/dist/css/bootstrap.rtl.min.css';
+
+// owl Carousel
+@import '~owl.carousel/dist/assets/owl.carousel';
+@import 'owl.carousel.custom';
+
+// Animate.css
+@import '~animate.css/animate.min';
 
 @import '~select2/dist/css/select2.min';
 
@@ -60,10 +66,14 @@ hr.v2 {
 
 
 .navbar-custom {
-    background: rgb(26 26 29 / 80%);
+    background: #222;
+    width: 85%;
+    border-radius: 10px;
+    margin: auto;
+    top: 20px;
 }
 
-.carousel-item {
+.slider-item {
   height: 100vh;
   min-height: 350px;
   background: no-repeat center center scroll;
@@ -71,6 +81,9 @@ hr.v2 {
   -moz-background-size: cover;
   -o-background-size: cover;
   background-size: cover;
+  & img {
+    height: 100%;
+  }
 }
 
 .vr {
@@ -92,41 +105,62 @@ hr.v2 {
 }
 
 
-
 .dropdown-menu-dark {
     background-color: rgb(48 48 48 / 70%);
 }
 
-.btn-pred {
-    color: $red-color;
-    background-color: none;
-    border-color: $red-color;
-    box-shadow: inset 0px 0px 0px;
-    transition: all 0.4s ease-in-out;
+.button {
+    width: 75%;
+    right: 0;
+    left: 0;
+    margin: auto;
 }
 
-.btn-pred:hover {
-  color: #222;
-  border-color: #df3e3e;
-  box-shadow: inset 150px 0px 0px $red-color;
-}
-
-.btn-green {
-    color: $green-color;
-    background-color: none;
-    border-color: $green-color;
-    box-shadow: inset 0px 0px 0px;
-    transition: all 0.4s ease-in-out;
-}
-
-.btn-green:hover {
-  color: #fff;
-  box-shadow: inset 150px 0px 0px $green-color;
+.btn:hover {
+  color: #FFF !important;
 }
 
 .btn-custom {
-    border-radius: 100px;
-    padding: 7px 25px;
+    border-radius: 10px;
+    padding: 10px 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: none;
+    color: #FFF;
+}
+
+.btn-custom::before {
+    content: "";
+    position: absolute;
+    background: rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease-in-out;
+    padding: 0px;
+    border-radius: 100%;
+    margin-left: 45px;
+}
+
+.btn-custom:hover:before {
+  padding: 100%;
+}
+
+.btn-icon {
+    color: #FFF;
+    font-size: 13px;
+    margin-left: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 6px 0px 6px;
+    border-radius: 100%;
+}
+
+.btn-pred {
+    background-color: $red-color;
+}
+
+.btn-green {
+    background-color: $green-color;
 }
 
 .shop {
