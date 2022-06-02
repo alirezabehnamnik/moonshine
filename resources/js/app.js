@@ -24,11 +24,9 @@ $(document).ready(function() {
     items: 1,
     autoplay: true,
     loop: true,
-    lazyLoad: true,
     rtl: true,
     nav:false,
     dots:false,
-    autoHeight: true,
     animateIn: 'animate__bounceInRight',
     animateOut: 'animate__bounceOutLeft',
   });

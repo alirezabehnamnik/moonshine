@@ -20,6 +20,7 @@
 </head>
 <body>
     <div id="app">
+        <img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg);position:absolute;top: 0;" alt="">
         <nav class="navbar navbar-expand-md fixed-top navbar-dark shadow-sm navbar-custom">
             <div class="container-fluid">
                 <a class="navbar-brand" href="{{ url('/') }}">

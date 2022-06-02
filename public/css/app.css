@@ -16093,21 +16093,25 @@ hr.v2 {
 }
 
 .navbar-custom {
-  background: #222;
+  background: #1a1a1d;
   width: 85%;
   border-radius: 10px;
   margin: auto;
   top: 20px;
 }
 
-.slider-item {
-  height: 100vh;
-  min-height: 350px;
-  background: no-repeat center center scroll;
-  background-size: cover;
-}
 .slider-item img {
-  height: 100%;
+  border-radius: 10px;
+  height: 80vh;
+}
+
+.owl-carousel {
+  width: 85%;
+  margin: auto;
+  border-radius: 10px;
+  margin-top: 120px;
+  margin-bottom: 120px;
+  padding: 1px;
 }
 
 .vr {

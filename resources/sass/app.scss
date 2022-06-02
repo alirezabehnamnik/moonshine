@@ -66,7 +66,7 @@ hr.v2 {
 
 
 .navbar-custom {
-    background: #222;
+    background: #1a1a1d;
     width: 85%;
     border-radius: 10px;
     margin: auto;
@@ -74,16 +74,19 @@ hr.v2 {
 }
 
 .slider-item {
-  height: 100vh;
-  min-height: 350px;
-  background: no-repeat center center scroll;
-  -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
-  background-size: cover;
   & img {
-    height: 100%;
+    border-radius: 10px;
+    height: 80vh;
   }
+}
+
+.owl-carousel {
+    width: 85%;
+    margin: auto;
+    border-radius: 10px;
+    margin-top: 120px;
+    margin-bottom: 120px;
+    padding: 1px;
 }
 
 .vr {

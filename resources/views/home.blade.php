@@ -3,11 +3,11 @@
 @section('content')
 <!-- Slider -->
 <div class="owl-carousel owl-theme">
-  <div class="slider-item"> <img src="{{asset('img/s1.png')}}"> </div>
-  <div class="slider-item"> <img src="{{asset('img/s2.png')}}"> </div>
-  <div class="slider-item"> <img src="{{asset('img/s3.png')}}"> </div>
+  <div class="slider-item"> <img src="{{asset('img/n3.jpg')}}"> </div>
+  <div class="slider-item"> <img src="{{asset('img/n2.jpg')}}"> </div>
+  <div class="slider-item"> <img src="{{asset('img/n1.jpg')}}"> </div>
 </div>
-<img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg)" alt="">
+
 
 <div class="main">
   <!-- Boxes  -->
