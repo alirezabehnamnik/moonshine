@@ -8,8 +8,8 @@
     <a href="#" data-toggle="stooltip" title="فروشگاه"> <li class="mitem"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </li> </a>
     <a href="#" data-toggle="stooltip" title="آموزش"> <li class="mitem"> <i class="fas fa-newspaper" aria-hidden="true"></i> </li> </a>
   </ul>
-  <hr class="v2">
   <div class="user-panel">
+    <hr class="v2">
     @guest
       <a href="#">
         <span class="fa-stack fa-md" data-toggle="stooltip" title="ثبت نام">
@@ -26,15 +26,17 @@
         </span>
       </a>
     @else
+      <br>
       <a href="#">
-        <div class="user-avatar" data-toggle="stooltip" title="{{Auth::user()->name}} {{Auth::user()->family}}">
+        <span class="user-avatar" data-toggle="stooltip" title="{{Auth::user()->name}} {{Auth::user()->family}}">
           @php
             $fc = strtoupper(substr(Auth::user()->email, 0, 1));
           @endphp
           {{$fc}}
-          <br>
-        </div>
+        </span>
       </a>
+      <br>
+      <br>
       <ul class="menu-item">
         <a href="#" data-toggle="stooltip" title="خروج"> <li class="mitem"> <i class="fas fa-sign-out" aria-hidden="true"></i> </li> </a>
       </ul>

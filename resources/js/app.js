@@ -1,8 +1,8 @@
 import $ from 'jquery';
 window.$ = window.jQuery = $;
 
-require('../../node_modules/bootstrap/dist/js/bootstrap')
-require('../../node_modules/owl.carousel/dist/owl.carousel.min')
+require('../../node_modules/bootstrap/dist/js/bootstrap');
+require('../../node_modules/owl.carousel/dist/owl.carousel.min');
 
 $(document).ready(function() {
 
@@ -16,9 +16,8 @@ $(document).ready(function() {
     }
   });
 
-  $('[data-toggle=stooltip]').tooltip({
-    placement: 'right'
-  });
+
+  $('[data-toggle=tooltip]').tooltip();
 
   $('.owl-carousel').owlCarousel({
     items: 1,

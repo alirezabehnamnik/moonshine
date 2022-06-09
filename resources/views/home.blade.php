@@ -2,10 +2,14 @@
 
 @section('content')
 <!-- Slider -->
-<div class="owl-carousel owl-theme">
-  <div class="slider-item"> <img src="{{asset('img/n3.jpg')}}"> </div>
-  <div class="slider-item"> <img src="{{asset('img/n2.jpg')}}"> </div>
-  <div class="slider-item"> <img src="{{asset('img/n1.jpg')}}"> </div>
+<div class="container" style="margin-top: 140px;">
+  <div class="row">
+    <div class="owl-carousel owl-theme">
+      <div class="item"> <img src="{{asset('img/s1.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/s2.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/s3.jpg')}}"> </div>
+    </div>
+  </div>
 </div>
 
 

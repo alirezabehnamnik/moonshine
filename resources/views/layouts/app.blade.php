@@ -52,35 +52,27 @@
                     <ul class="navbar-nav ms-auto">
                         <!-- Authentication Links -->
                         @guest
-                            @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ __('ورود') }}</a>
-                                </li>
-                            @endif
-
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('ثبت نام') }}</a>
-                                </li>
-                            @endif
+                          <a href="#">
+                            <span class="fa-stack fa-md" data-toggle="tooltip" title="ثبت نام">
+                              <i class="fas fa-circle fa-stack-2x" style="color: #222222;"></i>
+                              <i class="fas fa-user-plus fa-stack-1x" style="color: #9f9f9f"></i>
+                            </span>
+                          </a>
+                          <br>
+                          <br>
+                          <a href="#">
+                            <span class="fa-stack fa-md" data-toggle="tooltip" title="ورود">
+                              <i class="fas fa-circle fa-stack-2x" style="color: #222222;"></i>
+                              <i class="fas fa-sign-in fa-stack-1x" style="color: #9f9f9f"></i>
+                            </span>
+                          </a>
                         @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
-                                </a>
-
-                                <div class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('خروج') }}
-                                    </a>
-
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
+                          <a class="user-avatar" data-toggle="tooltip" data-placement="left" title="{{Auth::user()->name}} {{Auth::user()->family}}">
+                            @php
+                              $fc = strtoupper(substr(Auth::user()->email, 0, 1));
+                            @endphp
+                            {{$fc}}
+                          </a>
                         @endguest
                     </ul>
                     <!-- <div class="cart-icon">

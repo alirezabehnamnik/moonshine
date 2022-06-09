@@ -23,7 +23,6 @@
     text-align: center;
     line-height: 2.5em;
     font-size: 20px;
-    height: 70%;
 }
 
 .menu-item a {
@@ -56,10 +55,17 @@
 
 .user-avatar {
     background: rgba(255, 59, 59, 0.6);
-    padding: 10px;
-    border-radius: 100%;
+    padding: 12px 20px;
+    border-radius: 50%;
     color: #FFF;
-    width: 80%;
-    margin: auto;
-    margin-bottom: 10px;
+}
+
+.user-avatar:hover {
+  color: #FFF;
+  cursor: pointer;
+}
+
+.user-panel {
+  position: absolute;
+  bottom: 0;
 }
