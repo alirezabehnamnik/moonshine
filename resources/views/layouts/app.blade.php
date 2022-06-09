@@ -67,10 +67,10 @@
                             </span>
                           </a>
                         @else
-                          <a class="user-avatar" data-toggle="tooltip" data-placement="left" title="{{Auth::user()->name}} {{Auth::user()->family}}">
-                            @php
-                              $fc = strtoupper(substr(Auth::user()->email, 0, 1));
-                            @endphp
+                          @php
+                          $fc = strtoupper(substr(Auth::user()->email, 0, 1));
+                          @endphp
+                          <a class="user-avatar" data-bs-toggle="tooltip" data-bs-placement="left" title="{{Auth::user()->name}} {{Auth::user()->family}}">
                             {{$fc}}
                           </a>
                         @endguest
