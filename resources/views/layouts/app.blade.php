@@ -91,7 +91,7 @@
         <div class="footer">
           <div class="container-fluid">
             <div class="row">
-                <div class="col-md-12">
+                <div class="col-lg-12">
                   <span> <i class="fas fa-bell" style="color: #ff3b3b" aria-hidden="true"></i> ما را در شبکه های اجتماعی دنبال کنید: </span>
                   <a href="#"> <i class="fab fa-instagram ig" aria-hidden="true"></i> </a>
                   <a href="#"> <i class="fab fa-discord discord" aria-hidden="true"></i> </a>
@@ -105,7 +105,7 @@
             </div>
             <hr class="v2">
             <div class="row">
-              <div class="col-md-2">
+              <div class="col-lg-2">
                 <div class="footer-title">
                   <span> دسترسی سریع </span>
                 </div>
@@ -116,7 +116,7 @@
                   <li> <a href="#"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> فروشگاه </a> </li>
                 </ul>
               </div>
-              <div class="col-md-2">
+              <div class="col-lg-2">
                 <div class="footer-title">
                   <span> لینک های مفید </span>
                 </div>
@@ -127,15 +127,23 @@
                   <li> <a href="#"> <i class="fab fa-steam" aria-hidden="true"></i> استیم دی بی </a> </li>
                 </ul>
               </div>
-              <div class="offset-md-6 col-md-2 mt-4">
-                <div class="text-center">
-                  <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+              <div class="offset-lg-5 col-lg-3 mt-4 text-left">
+                <div class="row">
+                  <div class="col-lg-4">
+                      <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+                  </div>
+                  <div class="col-lg-4">
+                      <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+                  </div>
+                  <div class="col-lg-4">
+                      <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+                  </div>
                 </div>
               </div>
             </div>
             <br>
             <div class="row">
-              <div class="col-md-12">
+              <div class="col-lg-12">
                 <div class="cp"> طراحی با <i class="fas fa-heart fa-beat" style="color: #ff3b3b;" aria-hidden="true"></i> توسط تیم <span style="color: #ff3b3b;">MoonShine</span>. تمامی حقوق محفوظ است. </div>
               </div>
             </div>
