@@ -130,13 +130,13 @@
               <div class="offset-lg-5 col-lg-3 mt-4 text-left">
                 <div class="row">
                   <div class="col-lg-4">
-                      <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+                    <img src="{{asset('img/namad/idpay.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
                   </div>
                   <div class="col-lg-4">
-                      <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+                      <img src="{{asset('img/namad/zarinpal.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
                   </div>
                   <div class="col-lg-4">
-                      <img src="https://ps.w.org/logo-manager-for-enamad/assets/icon-256x256.png?rev=1250017" alt="">
+                    <img src="{{asset('img/namad/enamad.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
                   </div>
                 </div>
               </div>
