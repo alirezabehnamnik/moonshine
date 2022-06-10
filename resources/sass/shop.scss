@@ -1,0 +1,32 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+// Variables
+@import 'variables';
+@import 'global';
+@import '~jquery-ui/themes/base/all.css';
+
+// RTL Bootstrap
+@import '~bootstrap/dist/css/bootstrap.rtl.min.css';
+
+// owl Carousel
+@import '~owl.carousel/dist/assets/owl.carousel';
+@import 'owl.carousel.custom';
+
+// Animate.css
+@import '~animate.css/animate.min';
+
+@import '~select2/dist/css/select2.min';
+
+
+.navbar-custom {
+    background: rgba(61, 61, 68, 0.8);
+    width: 85%;
+    border-radius: 10px;
+    margin: auto;
+    top: 20px;
+}
+
+.owl-carousel .item img {
+  border-radius: 10px;
+}

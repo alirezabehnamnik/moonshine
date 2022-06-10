@@ -1,5 +1,7 @@
 {
     "/js/app.js": "/js/app.js",
+    "/js/shop.js": "/js/shop.js",
+    "/css/shop.css": "/css/shop.css",
     "/css/app.css": "/css/app.css",
     "/img/aboutus.png": "/img/aboutus.png",
     "/img/logo.png": "/img/logo.png",

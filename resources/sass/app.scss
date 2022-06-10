@@ -3,6 +3,7 @@
 
 // Variables
 @import 'variables';
+@import 'global';
 @import 'sidebar';
 @import '~jquery-ui/themes/base/all.css';
 
@@ -15,144 +16,6 @@
 
 // Animate.css
 @import '~animate.css/animate.min';
-
-@import '~select2/dist/css/select2.min';
-
-@import "~@fortawesome/fontawesome-free/scss/fontawesome";
-@import "~@fortawesome/fontawesome-free/scss/regular";
-@import "~@fortawesome/fontawesome-free/scss/solid";
-@import "~@fortawesome/fontawesome-free/scss/brands";
-
-@font-face{
-    font-family:'ISans';
-    src:url("../fonts/isans/IRANSansWeb.eot?#")
-    format("eot"),url("../fonts/isans/IRANSansWeb.woff")
-    format("woff"),url("../fonts/isans/IRANSansWeb.ttf")
-    format("truetype");
-}
-
-body {
-    font-family: "ISans" !important;
-    background: $bg-color;
-    color: $text-color;
-}
-
-a {
-    color: $red-color;
-    text-decoration: none;
-}
-
-a:hover {
-    color: #df3e3e;
-}
-
-.tooltip {
-  font-family: "ISans" !important;
-}
-
-li {
-  list-style: none;
-}
-
-hr.v2 {
-  border: 0;
-  height: 1px;
-  background-image: linear-gradient(to left, #222, #9f9f9f, #222);
-  background-image: -webkit-linear-gradient(to left, #222, #9f9f9f, #222);
-  background-image: -moz-linear-gradient(to left, #222, #9f9f9f, #222);
-  background-image: -ms-linear-gradient(to left, #222, #9f9f9f, #222);
-  background-image: -o-linear-gradient(to left, #222, #9f9f9f, #222);
-}
-
-
-.navbar-custom {
-    background: rgba(61, 61, 68, 0.8);
-    width: 85%;
-    border-radius: 10px;
-    margin: auto;
-    top: 20px;
-}
-
-.owl-carousel .item img {
-  border-radius: 10px;
-}
-
-.vr {
-    min-height: 0.5em;
-}
-
-.cart-icon {
-  color: #FFF;
-  padding: 5px 20px;
-}
-
-.nav-link.active {
-    color: rgb(255 59 59) !important;
-    border-radius: 0px;
-}
-
-.nav-item {
-  position: relative;
-}
-
-
-.dropdown-menu-dark {
-    background-color: rgb(48 48 48 / 70%);
-}
-
-.button {
-    width: 75%;
-    right: 0;
-    left: 0;
-    margin: auto;
-}
-
-.btn:hover {
-  color: #FFF !important;
-}
-
-.btn-custom {
-    border-radius: 10px;
-    padding: 10px 30px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    border: none;
-    color: #FFF;
-}
-
-.btn-custom::before {
-    content: "";
-    position: absolute;
-    background: rgba(0, 0, 0, 0.3);
-    transition: all 0.4s ease-in-out;
-    padding: 0px;
-    border-radius: 100%;
-    margin-left: 45px;
-}
-
-.btn-custom:hover:before {
-  padding: 100%;
-}
-
-.btn-icon {
-    color: #FFF;
-    font-size: 13px;
-    margin-left: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    padding: 6px 6px 0px 6px;
-    border-radius: 100%;
-}
-
-.btn-pred {
-    background-color: $red-color;
-}
-
-.btn-green {
-    background-color: $green-color;
-}
 
 .shop {
   padding: 0px !important;
@@ -232,16 +95,6 @@ hr.v2 {
   z-index: 9;
 }
 
-.ig {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.discord {
-    color: #5865f2;
-}
 
 .main {
   position: relative;

@@ -2,7 +2,7 @@
 
 @section('content')
 <!-- Slider -->
-<div class="container" style="margin-top: 140px;">
+<div class="container" style="margin-top: 50px;">
   <div class="row">
     <div class="owl-carousel owl-theme">
       <div class="item"> <img src="{{asset('img/s1.jpg')}}"> </div>
