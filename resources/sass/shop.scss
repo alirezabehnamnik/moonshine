@@ -30,3 +30,12 @@
 .owl-carousel .item img {
   border-radius: 10px;
 }
+
+#cartDropdown::after, #userDropdown::after {
+  display: none;
+}
+
+#cartDD .dropdown-item:hover {
+  background: none;
+  color: #dee2e6;
+}
