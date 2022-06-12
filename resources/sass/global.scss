@@ -45,16 +45,7 @@ hr.v2 {
   background-image: -o-linear-gradient(to left, #222, #9f9f9f, #222);
 }
 
-
-.navbar-custom {
-    background: rgba(61, 61, 68, 0.8);
-    width: 85%;
-    border-radius: 10px;
-    margin: auto;
-    top: 20px;
-}
-
-.owl-carousel .item img {
+#slider .item img {
   border-radius: 10px;
 }
 
@@ -62,7 +53,52 @@ hr.v2 {
     min-height: 0.5em;
 }
 
-.nav-link.active {
+.mask {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  background: #222;
+  z-index: 1050;
+}
+
+.loader {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  & .circle {
+    height: 100px;
+    width: 100px;
+    border-top: 4px solid $red-color;
+    border-right: 4px solid transparent;
+    border-radius: 50%;
+    -webkit-animation: 1s spin linear infinite;
+    animation: 1s spin linear infinite;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hide {
+  display: none !important;
+}
+
+.navbar-custom .nav-link.active {
     color: rgb(255 59 59) !important;
     border-radius: 0px;
 }
@@ -154,3 +190,67 @@ hr.v2 {
   color: #FFF;
   cursor: pointer;
 }
+
+.footer {
+    background-color: $second-color;
+    padding: 20px;
+    width: 85%;
+    position: relative;
+    right: 0;
+    left: 0;
+    margin: auto;
+    margin-bottom: 45px;
+    border-radius: 10px;
+}
+
+.circle-icon {
+  background: #ffc0c0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 100px;
+  vertical-align: middle;
+  padding: 30px;
+}
+
+.back-to-top {
+    position: absolute;
+    left: 5px;
+    width: 75px;
+    top: 15px;
+}
+
+.footer-title {
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+    padding: 5px;
+    font-size: 20px;
+    margin-bottom: 10px;
+
+    & span {
+      border-bottom: 2px solid $red-color;
+      padding: 3px 15px;
+    }
+}
+
+.cp {
+    background: #1a1a1d;
+    padding: 10px;
+    border-radius: 100px;
+    text-align: center;
+}
+
+.footer-list {
+
+  & a {
+    color: $text-color;
+  }
+
+  & li {
+    line-height: 2.5em;
+  }
+}
+
+ .footer-list a:hover {
+   color: $red-color;
+ }

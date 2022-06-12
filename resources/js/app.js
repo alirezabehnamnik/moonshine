@@ -5,9 +5,11 @@ require('../../node_modules/bootstrap/dist/js/bootstrap');
 require('../../node_modules/owl.carousel/dist/owl.carousel.min');
 
 $(document).ready(function() {
+  
+  $('.mask').fadeOut();
 
   $('[data-bs-toggle=tooltip]').tooltip();
-  
+
   $(window).on('scroll', function(){
     if($(window).scrollTop() >= $('.main').offset().top){
       $('.sidebar').addClass('show-side');

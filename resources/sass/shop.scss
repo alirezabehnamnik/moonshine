@@ -20,15 +20,7 @@
 
 
 .navbar-custom {
-    background: rgba(61, 61, 68, 0.8);
-    width: 85%;
-    border-radius: 10px;
-    margin: auto;
-    top: 20px;
-}
-
-.owl-carousel .item img {
-  border-radius: 10px;
+    background: rgb(50 50 50);
 }
 
 #cartDropdown::after, #userDropdown::after {
@@ -38,4 +30,94 @@
 #cartDD .dropdown-item:hover {
   background: none;
   color: #dee2e6;
+}
+
+#mostSelling .item {
+  margin: 0px 5px;
+}
+
+.main {
+  position: relative;
+  background: $bg-color;
+  padding-top: 60px;
+}
+
+.section-title {
+  text-align: center;
+  & span {
+    border-bottom: 1px solid $red-color;
+    padding-bottom: 10px;
+  }
+}
+
+.mostSelling {
+    position: relative;
+    padding-top: 80px;
+    border-radius: 40px;
+    overflow: hidden;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    margin-top: 10px;
+    & .blury {
+        background: rgba(255, 255, 255, 0.2);
+        width: 100%;
+        margin-top: 80px;
+        padding: 20px;
+        border-radius: 40px;
+        position: relative;
+        backdrop-filter: blur(5px);
+        top: 65px;
+        transition: 0.2s all ease-in-out;
+        color: #e3e3e3;
+        text-shadow: 0px 2px #000;
+    }
+    & .off {
+      background: #ff3b3b;
+      padding: 10px 6px;
+      border-radius: 100%;
+      color: #FFF;
+      position: absolute;
+      left: 5px;
+      top: -5px;
+      font-size: 11px;
+    }
+}
+
+.mostSelling:hover .blury {
+    top: 0px;
+}
+
+.products {
+  position:relative;
+  padding-top: 20px;
+  z-index: 1;
+  & .sidebar {
+    background: #323232;
+    padding: 10px;
+    border-radius: 10px;
+  }
+}
+
+.main-title {
+  & span {
+    border-bottom: 1px solid #ff3b3b;
+    font-size: 25px;
+    padding-bottom: 15px;
+  }
+  & .view-controll {
+    float:left;
+    position: relative;
+    left: 15px;
+    & select {
+      background: #323232;
+      border: none;
+      color: #bdbdbd;
+      padding: 4px 15px;
+      border-radius: 10px;
+    }
+    & select:focus-visible {
+      outline: unset;
+    }
+  }
 }

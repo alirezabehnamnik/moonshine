@@ -19,6 +19,15 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
 <body>
+
+    <div class="mask">
+      <div class="loader">
+        <div class="circle"></div>
+        <br>
+        <span> درحال بارگذاری... </span>
+      </div>
+    </div>
+
     <div id="app">
 
       <img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg);position:absolute;top: 0;" alt="">
