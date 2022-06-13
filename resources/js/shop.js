@@ -8,6 +8,26 @@ $(document).ready(function() {
 
   $('.mask').fadeOut();
 
+  $(window).on('scroll', function(){
+    if($(window).scrollTop() >= $('.products').offset().top){
+      $('.sidebar').addClass('sticky-top');
+    }
+    else
+    {
+      $('.sidebar').removeClass('sticky-top');
+    }
+  });
+
+  document.querySelectorAll("input").forEach((element) => {
+    element.addEventListener("blur", (event) => {
+      if (event.target.value != "") {
+        event.target.nextElementSibling.classList.add("filled");
+      } else {
+        event.target.nextElementSibling.classList.remove("filled");
+      }
+    });
+  });
+
   $('[data-bs-toggle=tooltip]').tooltip();
 
   $('#slider').owlCarousel({
@@ -43,6 +63,22 @@ $(document).ready(function() {
         }
     }
   });
+
+  $("#slider-range").slider({
+    range: true,
+    min: 0,
+    max: 3500,
+    step: 50,
+    slide: function( event, ui ) {
+      $( "#min-price").html(ui.values[ 0 ]);
+
+      suffix = '';
+      if (ui.values[ 1 ] == $( "#max-price").data('max') ){
+         suffix = ' +';
+      }
+      $( "#max-price").html(ui.values[ 1 ] + suffix);
+    }
+  })
 
 
 });
