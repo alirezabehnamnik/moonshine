@@ -22,4 +22,5 @@ Route::get('/', [Controllers\HomeController::class, 'index'])->name('home');
 
 Route::group(['prefix' => 'shop'] , function() {
     Route::get('/', [Controllers\Shop\IndexController::class, 'index'])->name('shop');
+    Route::post('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
 });

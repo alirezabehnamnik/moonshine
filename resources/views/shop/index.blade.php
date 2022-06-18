@@ -64,26 +64,47 @@
     <div class="row">
       <div class="col-lg-3">
         <div class="sidebar">
+          <form method="POST" action="{{ route('search') }}">
+            @csrf
+            <!-- Search text box -->
+            <i class="fas fa-pencil" aria-hidden="true"></i> نام محصول:
+            <div class="input-wrapper">
+              <input type="text" name="name" placeholder=" ">
+              <label for="search"> <i class="fas fa-magnifying-glass" aria-hidden="true"></i> جستجو </label>
+            </div>
 
-          <!-- Search text box -->
-          <div class="input-wrapper">
-            <input type="text" placeholder=" ">
-            <label for="search"> <i class="fas fa-magnifying-glass" aria-hidden="true"></i> جستجو </label>
-          </div>
+            <hr class="v2">
 
-          <hr class="v2">
+            <!-- Price range -->
+            <p> <i class="fas fa-dollar" aria-hidden="true"></i> قیمت: </p>
+            <div class="range-slider">
+              <input name="price-min" value="1000" min="1000" max="50000" step="500" type="range">
+              <input name="price-max" value="50000" min="1000" max="50000" step="500" type="range">
+              <span class="rangeValues"></span>
+            </div>
 
-          <!-- Price range -->
-          <div class="selector">
-              <div class="price-slider">
-                  <div id="slider-range" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content">
-                      <div class="ui-slider-range ui-corner-all ui-widget-header"></div>
-                      <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span><span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
-                  </div>
-                  <span id="min-price" data-currency="€" class="slider-price">0</span> <span class="seperator">-</span> <span id="max-price" data-currency="€" data-max="3500"  class="slider-price">3500 +</span>
+            <hr class="v2">
+
+            <!-- Category -->
+            <div class="view-controll">
+              <p> <i class="fas fa-align-left"></i> دسته بندی: </p>
+              <div class="custom-checkbox" role="group" aria-label="Basic checkbox toggle button group">
+                <input name="category[]" value="horse" type="checkbox" class="btn-check" id="category1" autocomplete="off">
+                <label class="btn btn-outline-primary" for="category1"> اسب </label>
+
+                <input name="category[]" value="house" type="checkbox" class="btn-check" id="category2" autocomplete="off">
+                <label class="btn btn-outline-primary" for="category2"> خانه </label>
+
+                <input name="category[]" value="coin" type="checkbox" class="btn-check" id="category3" autocomplete="off">
+                <label class="btn btn-outline-primary" for="category3"> سکه </label>
               </div>
-          </div>
-          
+            </div>
+
+            <hr class="v2">
+
+            <button type="submit" class="btn btn-custom btn-pred" style="width: 100%;"> اعمال </button>
+
+          </form>
         </div>
       </div>
       <div class="col-lg-9">

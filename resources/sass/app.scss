@@ -5,17 +5,7 @@
 @import 'variables';
 @import 'global';
 @import 'sidebar';
-@import '~jquery-ui/themes/base/all.css';
 
-// RTL Bootstrap
-@import '~bootstrap/dist/css/bootstrap.rtl.min.css';
-
-// owl Carousel
-@import '~owl.carousel/dist/assets/owl.carousel';
-@import 'owl.carousel.custom';
-
-// Animate.css
-@import '~animate.css/animate.min';
 
 .navbar-custom {
     background: rgba(61, 61, 68, 0.8);
@@ -146,4 +136,31 @@ p.text {
 .dl-btn:hover {
   box-shadow: inset -400px 0px 0px $red-color;
   color: rgb(0 0 0 / 70%) !important;
+}
+
+.login-form {
+    background: #323232;
+    padding: 15px;
+    border-radius: 10px;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 360px;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+    color: #FFF;
+    background-color: #ff3b3b;
+    border-radius: 100px;
+    padding: 7px 25px;
+    border: none;
+}
+
+.nav-link {
+    color: #9f9f9f;
+}
+
+.nav-link:focus, .nav-link:hover {
+    color: #ff3b3b;
 }

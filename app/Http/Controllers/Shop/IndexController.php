@@ -11,4 +11,9 @@ class IndexController extends Controller
     {
       return view('shop.index');
     }
+
+    public function search(Request $request)
+    {
+      dd($request->all());
+    }
 }

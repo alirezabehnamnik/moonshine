@@ -1,3 +1,14 @@
+@import '~jquery-ui/themes/base/all.css';
+
+// RTL Bootstrap
+@import '~bootstrap/dist/css/bootstrap.rtl.min.css';
+
+// owl Carousel
+@import '~owl.carousel/dist/assets/owl.carousel';
+@import 'owl.carousel.custom';
+
+// Animate.css
+@import '~animate.css/animate.min';
 
 @import "~@fortawesome/fontawesome-free/scss/fontawesome";
 @import "~@fortawesome/fontawesome-free/scss/regular";
@@ -120,6 +131,14 @@ hr.v2 {
 
 .btn:hover {
   color: #FFF !important;
+}
+
+.btn-check:focus+.btn, .btn:focus {
+  box-shadow: none;
+}
+
+.dropdown-menu-dark .dropdown-item.active, .dropdown-menu-dark .dropdown-item:active {
+    background: rgba(0 0 0 / 30%);
 }
 
 .btn-custom {
@@ -253,4 +272,49 @@ hr.v2 {
 
  .footer-list a:hover {
    color: $red-color;
+ }
+
+ .input-wrapper {
+   position: relative;
+   line-height: 14px;
+   display: inline-block;
+   width: 100%;
+   margin-top: 15px;
+
+   label {
+     color: #c9c9c9;
+     font-size: 15px;
+     text-transform: uppercase;
+     position: absolute;
+     z-index: 2;
+     right: 20px;
+     top: 12px;
+     padding: 0 2px;
+     pointer-events: none;
+     background: transparent;
+     transition: transform 100ms ease;
+     transform: translateY(-20px);
+   }
+
+   input {
+     font-size: 13px;
+     color: #c9c9c9;
+     outline: none;
+     border: none;
+     padding: 15px 20px;
+     border-radius: 20px;
+     position: relative;
+     background: #222;
+     width: 100%;
+     &:placeholder-shown + label {
+       transform:translateY(0);
+     }
+     &:focus {
+       border-color: $red-color;
+       & + label {
+         transform:translateY(-20px);
+       }
+     }
+   }
+
  }
