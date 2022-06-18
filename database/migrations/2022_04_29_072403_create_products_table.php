@@ -17,6 +17,8 @@ class CreateProductsTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('details');
+            $table->unsignedBigInteger('category_id')->nullable();
+            $table->foreign('category_id')->references('id')->on('categories');
             $table->unsignedSmallInteger('have_options'); // 1 Yes , 0 No
             $table->integer('price');
             $table->string('tags'); // ["tag","tag","tag"]
