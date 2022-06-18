@@ -37,6 +37,10 @@
 
 }
 
+#userDropdown::after {
+  display: none;
+}
+
 .box {
   background: $second-color;
   border-radius: 5px;

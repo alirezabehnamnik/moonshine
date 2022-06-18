@@ -15705,6 +15705,10 @@ hr.v2 {
   margin: 20px 0px;
 }
 
+#userDropdown::after {
+  display: none;
+}
+
 .box {
   background: #222222;
   border-radius: 5px;

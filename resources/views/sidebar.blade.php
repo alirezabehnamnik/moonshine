@@ -10,29 +10,30 @@
   </ul>
   <div class="user-panel">
     @guest
-      <a href="#">
-        <span class="fa-stack fa-md" data-bs-toggle="tooltip" data-bs-placement="right" title="ثبت نام">
-          <i class="fas fa-circle fa-stack-2x" style="color: #222222;"></i>
-          <i class="fas fa-user-plus fa-stack-1x" style="color: #9f9f9f"></i>
-        </span>
-      </a>
-      <br>
-      <br>
-      <a href="#">
-        <span class="fa-stack fa-md" data-bs-toggle="tooltip" data-bs-placement="right" title="ورود">
-          <i class="fas fa-circle fa-stack-2x" style="color: #222222;"></i>
-          <i class="fas fa-sign-in fa-stack-1x" style="color: #9f9f9f"></i>
-        </span>
+      <a href="{{route('login')}}" style="color: #c6c6c6;">
+        ورود / ثبت نام
       </a>
     @else
-      <a href="#">
-        <span class="user-avatar" data-bs-toggle="tooltip" data-bs-placement="right" title="{{Auth::user()->name}} {{Auth::user()->family}}" style="top: 25px;">
-          @php
-            $fc = strtoupper(substr(Auth::user()->email, 0, 1));
-          @endphp
-          {{$fc}}
-        </span>
-      </a>
+    <li class="nav-item dropdown">
+        <a id="userDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+            <i class="far fa-user" aria-hidden="true"></i>
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
+            <a class="dropdown-item" href="{{ route('logout') }}">
+                <i class="far fa-eye" aria-hidden="true"></i> نمایش پروفایل
+            </a>
+            <a class="dropdown-item" href="{{ route('logout') }}"
+               onclick="event.preventDefault();
+                             document.getElementById('logout-form').submit();">
+                <i class="fas fa-sign-out" aria-hidden="true"></i> {{ __('خروج') }}
+            </a>
+
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                @csrf
+            </form>
+        </div>
+    </li>
     @endguest
   </div>
 </div>
