@@ -60,19 +60,8 @@
                   <ul class="navbar-nav ms-auto">
                       <!-- Authentication Links -->
                       @guest
-                        <a href="#">
-                          <span class="fa-stack fa-md" data-toggle="tooltip" title="ثبت نام">
-                            <i class="fas fa-circle fa-stack-2x" style="color: #222222;"></i>
-                            <i class="fas fa-user-plus fa-stack-1x" style="color: #9f9f9f"></i>
-                          </span>
-                        </a>
-                        <br>
-                        <br>
-                        <a href="#">
-                          <span class="fa-stack fa-md" data-toggle="tooltip" title="ورود">
-                            <i class="fas fa-circle fa-stack-2x" style="color: #222222;"></i>
-                            <i class="fas fa-sign-in fa-stack-1x" style="color: #9f9f9f"></i>
-                          </span>
+                        <a href="{{route('login')}}" style="color: #c6c6c6;">
+                          ورود / ثبت نام
                         </a>
                       @else
                         <li class="nav-item" id="cartDD">
