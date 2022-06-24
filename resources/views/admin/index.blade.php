@@ -4,22 +4,24 @@
 
 <div class="row">
   <div class="col-12">
+    <h4> <i class="fas fa-border-all" aria-hidden="true"></i> داشبورد </h4>
+    <hr>
     <div class="row">
 
       <div class="col-3">
         <div class="status-box">
           <div class="max">
-            کاربران جدید
-            <span> 2 </span>
+            سفارشات جدید
+            <span> {{$todayOrders}} </span>
           </div>
           <div class="new">
-            <i class="fas fa-users icon" aria-hidden="true"></i>
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
 
-            <span> 10 </span>
+            <span> {{$maxOrders}} </span>
           </div>
           <div class="link">
             <a href="#">
-              نمایش کاربران
+              نمایش سفارشات
             </a>
           </div>
         </div>
@@ -47,21 +49,22 @@
       <div class="col-3">
         <div class="status-box">
           <div class="max">
-            سفارشات جدید
-            <span> 2 </span>
+            کاربران جدید
+            <span> {{$todayUsers}} </span>
           </div>
           <div class="new">
-            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <i class="fas fa-users icon" aria-hidden="true"></i>
 
-            <span> 10 </span>
+            <span> {{$maxUsers}} </span>
           </div>
           <div class="link">
             <a href="#">
-              نمایش سفارشات
+              نمایش کاربران
             </a>
           </div>
         </div>
       </div>
+
 
     </div>
   </div>

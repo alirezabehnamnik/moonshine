@@ -37,7 +37,7 @@ Route::group(['prefix' => 'admin'] , function(){
   Route::get('/', [Controllers\Admin\IndexController::class, 'index'])->name('admin')->middleware('admin');
 
   Route::group(['prefix' => 'products', 'middleware' => 'admin'] , function(){
-    Route::get('/', [Controllers\Admin\ProductsController::class, 'index'])->name('p.list');
+    Route::get('/', [Controllers\Admin\ProductsController::class, 'index'])->name('products');
   });
 
 });

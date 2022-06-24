@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users');
             $table->string('products'); // [{"id" => 1, "options" => [1,2], "price" => 20000}, {"id" => 4, "options" => [], "price" => 10000}]
             $table->string('details');
-            $table->integer('status'); // 1 Pending , 2 Done , 3 Canceled
+            $table->integer('status'); // 1 Pending , 2 Done , 3 Canceled , 4 Error (Not Payed)
             $table->timestamps();
         });
     }

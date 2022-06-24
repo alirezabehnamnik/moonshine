@@ -1,0 +1,66 @@
+@extends('layouts.admin')
+
+@section('content')
+
+<div class="row">
+  <div class="col-12">
+    <h4> <i class="fas fa-list" aria-hidden="true"></i> محصولات </h4>
+    <hr>
+
+    <div class="row">
+      <div class="col-12">
+        <button type="button" name="button" class="btn btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> افزودن محصول </button>
+      </div>
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-12">
+        <table class="table text-center table-bordered table-dark table-dark-custom table-responsive table-stripped table-hover">
+          <thead>
+            <th> آی دی </th>
+            <th> نام </th>
+            <th> تصویر </th>
+            <th> توضیحات </th>
+            <th> دسته بندی </th>
+            <th> قیمت </th>
+            <th> تخفیف </th>
+            <th> خصوصیات </th>
+            <th> ویژه </th>
+            <th> تگ ها </th>
+            <th> وضعیت </th>
+            <th> عملیات </th>
+          </thead>
+          <tbody>
+            @foreach ($data as $v)
+              <tr>
+                <td> {{$v->id}} </td>
+                <td> {{$v->name}} </td>
+                <td> <a href="{{asset("img/products/$v->image")}}" target="blank"> <img src="{{asset("img/products/$v->image")}}" width="64px" alt=""> </a> </td>
+                <td> {{$v->details}} </td>
+                <td> {{$v->Category->name}} </td>
+                <td> {{$v->price}} </td>
+                <td> {{$v->off}} </td>
+                <td> @foreach ($v->options as $d) {{$d}}, @endforeach </td>
+                <td> {{$v->is_top}} </td>
+                <td> @foreach ($v->tags as $t) {{$t}}, @endforeach </td>
+                <td>
+                     @if ($v->enabled == 1)
+                      <span class="text-success"> فعال </span>
+                     @elseif ($v->enabled == 0)
+                      <span class="text-danger"> غیر فعال </span>
+                     @endif
+                </td>
+                <td>
+                     <a class="btn btn-primary" href="#"> <i class="fas fa-edit" aria-hidden="true"></i> ویرایش </a>
+                     <a class="btn btn-danger" href="#"> <i class="fas fa-trash" aria-hidden="true"></i> حذف </a>
+                </td>
+              </tr>
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+@endsection

@@ -37,7 +37,7 @@
             </div>
             <ul class="nav-links">
 
-              <li>
+              <li class="{{Route::is('admin') ? 'active' : ''}}">
                 <a href="{{route('admin')}}">
                   <i class="fas fa-border-all" aria-hidden="true"></i>
                   <span class="link_name"> داشبورد </span>
@@ -58,23 +58,21 @@
                 </a>
               </li>
 
-              <li>
+              <li class="{{Route::is('products') ? 'active' : ''}}">
                 <div class="icon-link">
-                  <a href="#">
+                  <a href="{{route('products')}}">
                     <i class="fas fa-list" aria-hidden="true"></i>
                     <span class="link_name"> محصولات </span>
                   </a>
                   <i class="fas fa-chevron-down arrow" aria-hidden="true"></i>
                 </div>
                 <ul class="sub-menu">
-                  <li><a class="link_name" href="#">Posts</a></li>
-                  <li><a href="#"> مدیریت </a></li>
                   <li><a href="#"> دسته بندی ها </a></li>
                   <li><a href="#"> خصوصیات </a></li>
                 </ul>
               </li>
 
-              <li>
+              <li class="{{Route::is('home') ? 'active' : ''}}">
                 <a href="#">
                   <i class="fas fa-cog" aria-hidden="true"></i>
                   <span class="link_name"> تنظیمات </span>
@@ -83,10 +81,10 @@
             </ul>
           </div>
           <section class="home-section">
-            <div class="home-content">
+            <!-- <div class="home-content">
               <i class="fas fa-bars" id="toggle-menu" aria-hidden="true"></i>
              <br />
-            </div>
+            </div> -->
 
             <div class="container-fluid">
 

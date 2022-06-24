@@ -15023,7 +15023,8 @@ hr.v2 {
   left: 0;
   right: 0;
   margin: auto;
-  background: #222;
+  background: #11101d;
+  color: #FFF;
   z-index: 1050;
 }
 
@@ -15040,7 +15041,7 @@ hr.v2 {
 .loader .circle {
   height: 100px;
   width: 100px;
-  border-top: 4px solid #ff3b3b;
+  border-top: 4px solid #0d6efd;
   border-right: 4px solid transparent;
   border-radius: 50%;
   -webkit-animation: 1s spin linear infinite;
@@ -15140,6 +15141,10 @@ hr.v2 {
 }
 
 .sidebar .nav-links li:hover {
+  background: #1d1b31;
+}
+
+.sidebar .nav-links .active {
   background: #1d1b31;
 }
 
@@ -15385,4 +15390,12 @@ hr.v2 {
   padding: 10px;
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
+}
+
+.table-dark-custom {
+  --bs-table-bg: #11101d;
+  --bs-table-hover-bg: #1d1b31;
+  --bs-table-hover-color: #fff;
+  color: #fff;
+  border-color: #07060e;
 }

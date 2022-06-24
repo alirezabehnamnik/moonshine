@@ -8,7 +8,7 @@ use Carbon\Carbon;
 
 use App\Models\User;
 use App\Models\Product;
-use App\Models\Transaction;
+use App\Models\Order;
 
 class IndexController extends Controller
 {
@@ -17,8 +17,15 @@ class IndexController extends Controller
       $maxUsers = User::count();
       $todayUsers = User::whereDay('created_at', Carbon::today())->count();
 
-      $maxTrans = Transaction::count();
+      $maxOrders = Order::count();
+      $todayOrders = Order::whereDay('created_at', Carbon::today())->where('status', 1)->count();
 
-      return view('admin.index');
+
+      return view('admin.index', [
+        'maxUsers' => $maxUsers,
+        'todayUsers' => $todayUsers,
+        'maxOrders' => $maxOrders,
+        'todayOrders' => $todayOrders,
+      ]);
     }
 }

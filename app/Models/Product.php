@@ -15,7 +15,12 @@ class Product extends Model
     protected $table = 'products';
 
     protected $fillable = [
-        'name', 'details', 'category_id', 'have_options', 'price', 'tags', 'is_top', 'off', 'enabled'
+        'name', 'details', 'category_id', 'options', 'price', 'tags', 'is_top', 'off', 'enabled'
+    ];
+
+    protected $casts = [
+        'options' => 'array',
+        'tags' => 'array',
     ];
 
     public function Category()
