@@ -20,7 +20,24 @@ Auth::routes();
 // Index
 Route::get('/', [Controllers\HomeController::class, 'index'])->name('home');
 
+// Shop
 Route::group(['prefix' => 'shop'] , function() {
     Route::get('/', [Controllers\Shop\IndexController::class, 'index'])->name('shop');
     Route::post('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
+});
+
+// Admin panel
+Route::group(['prefix' => 'admin'] , function(){
+  // Login
+  Route::get('login', [Controllers\Admin\Auth\LoginController::class, 'showLoginForm'])->name('admin.login');
+  Route::post('login', [Controllers\Admin\Auth\LoginController::class, 'login']);
+  Route::get('logout', [Controllers\Admin\Auth\LoginController::class, 'logout'])->name('admin_logout');
+
+  // Dashboard
+  Route::get('/', [Controllers\Admin\IndexController::class, 'index'])->name('admin')->middleware('admin');
+
+  Route::group(['prefix' => 'products', 'middleware' => 'admin'] , function(){
+    Route::get('/', [Controllers\Admin\ProductsController::class, 'index'])->name('p.list');
+  });
+
 });

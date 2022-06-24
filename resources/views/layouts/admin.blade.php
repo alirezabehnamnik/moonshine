@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'Laravel') }}</title>
+
+    <!-- Scripts -->
+    <script src="{{ asset('js/admin.js') }}" defer></script>
+    <!-- Fonts -->
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+
+    <!-- Styles -->
+    <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
+</head>
+<body>
+
+    <div class="mask">
+      <div class="loader">
+        <div class="circle"></div>
+        <br>
+        <span> درحال بارگذاری... </span>
+      </div>
+    </div>
+
+    <div id="app">
+      <div class="wrapper">
+          <div class="sidebar">
+            <div class="logo-details">
+              <i class='bx bxl-c-plus-plus'></i>
+              <span class="logo_name">MoonShine</span>
+            </div>
+            <ul class="nav-links">
+
+              <li>
+                <a href="{{route('admin')}}">
+                  <i class="fas fa-border-all" aria-hidden="true"></i>
+                  <span class="link_name"> داشبورد </span>
+                </a>
+              </li>
+
+              <li>
+                <a href="{{route('home')}}">
+                  <i class="fas fa-desktop" aria-hidden="true"></i>
+                  <span class="link_name"> صفحه اصلی </span>
+                </a>
+              </li>
+
+              <li>
+                <a href="{{route('shop')}}">
+                  <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                  <span class="link_name"> فروشگاه </span>
+                </a>
+              </li>
+
+              <li>
+                <div class="icon-link">
+                  <a href="#">
+                    <i class="fas fa-list" aria-hidden="true"></i>
+                    <span class="link_name"> محصولات </span>
+                  </a>
+                  <i class="fas fa-chevron-down arrow" aria-hidden="true"></i>
+                </div>
+                <ul class="sub-menu">
+                  <li><a class="link_name" href="#">Posts</a></li>
+                  <li><a href="#"> مدیریت </a></li>
+                  <li><a href="#"> دسته بندی ها </a></li>
+                  <li><a href="#"> خصوصیات </a></li>
+                </ul>
+              </li>
+
+              <li>
+                <a href="#">
+                  <i class="fas fa-cog" aria-hidden="true"></i>
+                  <span class="link_name"> تنظیمات </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <section class="home-section">
+            <div class="home-content">
+              <i class="fas fa-bars" id="toggle-menu" aria-hidden="true"></i>
+             <br />
+            </div>
+
+            <div class="container-fluid">
+
+              @yield('content')
+
+            </div>
+
+          </section>
+        </div>
+
+    </div>
+</body>
+</html>

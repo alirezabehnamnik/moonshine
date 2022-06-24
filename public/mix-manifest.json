@@ -1,6 +1,8 @@
 {
-    "/js/app.js": "/js/app.js",
     "/js/shop.js": "/js/shop.js",
+    "/js/app.js": "/js/app.js",
+    "/js/admin.js": "/js/admin.js",
+    "/css/admin.css": "/css/admin.css",
     "/css/shop.css": "/css/shop.css",
     "/css/app.css": "/css/app.css",
     "/img/aboutus.png": "/img/aboutus.png",

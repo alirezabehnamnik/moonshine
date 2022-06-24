@@ -29,6 +29,11 @@
     </div>
 
     <div id="app">
+      @if (Auth::guard('admin')->user())
+        <div style="background:black; color: white;position:relative;z-index: 1;">
+          You are an admin
+        </div>
+      @endif
       <nav class="navbar navbar-expand-md navbar-dark shadow-sm navbar-custom">
           <div class="container-fluid">
               <a class="navbar-brand" href="{{ url('/') }}">
