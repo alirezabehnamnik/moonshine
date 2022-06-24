@@ -20,9 +20,7 @@ class CreateCardTable extends Migration
             $table->unsignedBigInteger('product_id')->nullable();
             $table->foreign('product_id')->references('id')->on('products');
             $table->string('options'); // [1,2,3,4,5]
-            $table->integer('price');
             $table->string('details');
-            $table->integer('off'); // %
             $table->timestamps();
         });
     }

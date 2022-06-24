@@ -17,6 +17,7 @@ class CreateOptionsTable extends Migration
             $table->id();
             $table->unsignedBigInteger('product_id')->nullable();
             $table->foreign('product_id')->references('id')->on('products');
+            $table->string('name');
             $table->string('value');
             $table->integer('price');
             $table->unsignedSmallInteger('enabled')->default(1);
