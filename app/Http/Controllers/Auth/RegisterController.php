@@ -66,8 +66,12 @@ class RegisterController extends Controller
     {
         return User::create([
             'name' => $data['name'],
+            'family' => $data['family'],
             'email' => $data['email'],
+            'steam_id' => $data['steam_id'],
             'password' => Hash::make($data['password']),
+            'gold' => 0,
+            'enabled' => 1
         ]);
     }
 }
