@@ -40,6 +40,9 @@ Route::group(['prefix' => 'admin'] , function(){
     Route::get('/', [Controllers\Admin\ProductsController::class, 'index'])->name('products');
     Route::get('add', [Controllers\Admin\ProductsController::class, 'add'])->name('add.product');
     Route::post('save', [Controllers\Admin\ProductsController::class, 'save'])->name('save.product');
+    Route::get('edit/{id}', [Controllers\Admin\ProductsController::class, 'edit'])->name('edit.product');
+    Route::post('edit/{id}/save', [Controllers\Admin\ProductsController::class, 'saveEdit'])->name('save.edit.product');
+    Route::get('delete/{id}', [Controllers\Admin\ProductsController::class, 'delete'])->name('delete.product');
   });
 
 });

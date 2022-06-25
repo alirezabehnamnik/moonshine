@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Carbon\Carbon;
 
 use App\Models\Product;
 use App\Models\Category;
@@ -27,8 +29,9 @@ class ProductsController extends Controller
     public function save(Request $request)
     {
       $image = $request->file('image');
-      $destinationPath = public_path('/img/producst');
-      $image->move($destinationPath, $image->getClientOriginalName());
+      $fileName = uniqid().Carbon::today()->format('Y-m-d').".".$image->getClientOriginalExtension();
+      $destinationPath = public_path('/img/products');
+      $image->move($destinationPath, $fileName);
 
       if (!$request->off) {
         $request->off = 0;
@@ -41,7 +44,7 @@ class ProductsController extends Controller
 
       $sql = Product::create([
         'name' => $request->name,
-        'image' => $image->getClientOriginalName(),
+        'image' => $fileName,
         'details' => $request->details,
         'category_id' => $request->category_id,
         'options' => $request->options,
@@ -52,6 +55,58 @@ class ProductsController extends Controller
       ]);
       if ($sql) {
         notify()->success('محصول با موفقیت اضافه شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function edit($id)
+    {
+      $data = Product::find($id);
+      $categories = Category::orderBy('order', 'ASC')->get();
+      $options = Option::where('enabled', 1)->get();
+      return view('admin.products.edit', ['data' => $data, 'categories' => $categories, 'options' => $options]);
+    }
+
+    public function saveEdit(Request $request, $id)
+    {
+      $product = Product::find($id);
+
+      unset($request['_token']);
+
+      if (!$request->off) {
+        $request['off'] = 0;
+      }
+
+      if (!$request->is_top) {
+        $request['is_top'] = 0;
+      }
+
+      $request['tags'] = explode(',', substr_replace($request->tags ,"", -1));
+
+      if ($request->image2) {
+        $image = $request->file('image2');
+        $fileName = uniqid().Carbon::today()->format('Y-m-d').".".$image->getClientOriginalExtension();
+        $destinationPath = public_path('/img/products');
+        $image->move($destinationPath, $fileName);
+        $request['image'] = $fileName;
+      }
+
+      $sql = $product->update($request->except('image2'));
+      if ($sql) {
+        notify()->success('محصول با موفقیت ویرایش شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function delete($id)
+    {
+      $sql = Product::find($id)->delete();
+      if ($sql) {
+        notify()->success('محصول با موفقیت حذف شد.', 'موفقیت آمیز');
         return redirect()->back();
       }
       notify()->preset('error');

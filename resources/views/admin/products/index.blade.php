@@ -43,7 +43,7 @@
                 <td>
                      @if ($v->options)
                        @foreach ($v->options as $d)
-                        {{$v->Option($d)}},
+                        {{$v->Option($d)}}@if (!$loop->last),@endif
                        @endforeach
                      @else
                       -
@@ -58,9 +58,10 @@
                 </td>
                 <td>
                      @if ($v->tags)
-                       @foreach ($v->tags as $t)
-                        {{$t}},
-                       @endforeach
+                       @php
+                         $str = implode(',', $v->tags);
+                       @endphp
+                      {{$str}}
                      @else
                       -
                      @endif
@@ -73,8 +74,8 @@
                      @endif
                 </td>
                 <td>
-                     <a class="btn btn-primary" href="#"> <i class="fas fa-edit" aria-hidden="true"></i> ویرایش </a>
-                     <a class="btn btn-danger" href="#"> <i class="fas fa-trash" aria-hidden="true"></i> حذف </a>
+                     <a class="btn btn-primary" href="{{route('edit.product', ['id' => $v->id])}}"> <i class="fas fa-edit" aria-hidden="true"></i> ویرایش </a>
+                     <a class="btn btn-danger" href="{{route('delete.product', ['id' => $v->id])}}"> <i class="fas fa-trash" aria-hidden="true"></i> حذف </a>
                 </td>
               </tr>
             @endforeach
