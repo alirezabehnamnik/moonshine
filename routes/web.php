@@ -38,6 +38,8 @@ Route::group(['prefix' => 'admin'] , function(){
 
   Route::group(['prefix' => 'products', 'middleware' => 'admin'] , function(){
     Route::get('/', [Controllers\Admin\ProductsController::class, 'index'])->name('products');
+    Route::get('add', [Controllers\Admin\ProductsController::class, 'add'])->name('add.product');
+    Route::post('save', [Controllers\Admin\ProductsController::class, 'save'])->name('save.product');
   });
 
 });

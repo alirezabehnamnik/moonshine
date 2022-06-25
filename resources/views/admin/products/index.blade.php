@@ -9,7 +9,7 @@
 
     <div class="row">
       <div class="col-12">
-        <button type="button" name="button" class="btn btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> افزودن محصول </button>
+        <a href="{{route('add.product')}}" class="btn btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> افزودن محصول </a>
       </div>
     </div>
     <br>
@@ -25,7 +25,7 @@
             <th> قیمت </th>
             <th> تخفیف </th>
             <th> خصوصیات </th>
-            <th> ویژه </th>
+            <th> پرفروش </th>
             <th> تگ ها </th>
             <th> وضعیت </th>
             <th> عملیات </th>
@@ -39,15 +39,37 @@
                 <td> {{$v->details}} </td>
                 <td> {{$v->Category->name}} </td>
                 <td> {{$v->price}} </td>
-                <td> {{$v->off}} </td>
-                <td> @foreach ($v->options as $d) {{$d}}, @endforeach </td>
-                <td> {{$v->is_top}} </td>
-                <td> @foreach ($v->tags as $t) {{$t}}, @endforeach </td>
+                <td> {{$v->off == 0 ? '-' : $v->off.'%'}} </td>
+                <td>
+                     @if ($v->options)
+                       @foreach ($v->options as $d)
+                        {{$v->Option($d)}},
+                       @endforeach
+                     @else
+                      -
+                     @endif
+                </td>
+                <td>
+                  @if ($v->is_top == 1)
+                   <span class="text-success"> <i class="fas fa-check" aria-hidden="true"></i> </span>
+                  @elseif ($v->is_top == 0)
+                   <span class="text-danger"> <i class="fas fa-times" aria-hidden="true"></i> </span>
+                  @endif
+                </td>
+                <td>
+                     @if ($v->tags)
+                       @foreach ($v->tags as $t)
+                        {{$t}},
+                       @endforeach
+                     @else
+                      -
+                     @endif
+                </td>
                 <td>
                      @if ($v->enabled == 1)
-                      <span class="text-success"> فعال </span>
+                      <span class="text-success"> <i class="fas fa-check" aria-hidden="true"></i> </span>
                      @elseif ($v->enabled == 0)
-                      <span class="text-danger"> غیر فعال </span>
+                      <span class="text-danger"> <i class="fas fa-times" aria-hidden="true"></i> </span>
                      @endif
                 </td>
                 <td>

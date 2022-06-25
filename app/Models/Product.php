@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 use App\Models\Category;
+use App\Models\Option;
 
 class Product extends Model
 {
@@ -15,7 +16,7 @@ class Product extends Model
     protected $table = 'products';
 
     protected $fillable = [
-        'name', 'details', 'category_id', 'options', 'price', 'tags', 'is_top', 'off', 'enabled'
+        'name', 'image', 'details', 'category_id', 'options', 'price', 'tags', 'is_top', 'off', 'enabled'
     ];
 
     protected $casts = [
@@ -26,5 +27,11 @@ class Product extends Model
     public function Category()
     {
       return $this->hasOne(Category::class, 'id', 'category_id');
+    }
+
+    public function Option($id)
+    {
+      $q = Option::find($id);
+      return $data = $q->name . "-" . $q->value . " (". $q->price .")";
     }
 }
