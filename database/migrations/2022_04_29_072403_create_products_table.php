@@ -20,9 +20,9 @@ class CreateProductsTable extends Migration
             $table->string('details');
             $table->unsignedBigInteger('category_id')->nullable();
             $table->foreign('category_id')->references('id')->on('categories');
-            $table->string('options'); // [1,2,3]
+            $table->string('options')->nullable(); // [1,2,3]
             $table->integer('price');
-            $table->string('tags'); // ["tag","tag","tag"]
+            $table->string('tags')->nullable(); // ["tag","tag","tag"]
             $table->unsignedSmallInteger('is_top'); // 1 Yes , 0 No
             $table->integer('off')->default(0); // %
             $table->unsignedSmallInteger('enabled')->default(1); // 1 Active , 0 Deactive
