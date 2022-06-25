@@ -16,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
     <!-- Styles -->
+    @notifyCss
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -27,6 +28,9 @@
         <span> درحال بارگذاری... </span>
       </div>
     </div>
+
+    @include('notify::components.notify')
+    @notifyJs
 
     <div id="app">
       <div class="wrapper">
@@ -96,5 +100,6 @@
         </div>
 
     </div>
+
 </body>
 </html>

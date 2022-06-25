@@ -383,3 +383,14 @@ hr.v2 {
     color: #fff;
     border-color: #07060e;
 }
+
+.card-custom {
+  & .card-header {
+    background: #11101d;
+    color: #FFF;
+  }
+}
+
+.notify {
+  z-index: 10 !important;
+}
