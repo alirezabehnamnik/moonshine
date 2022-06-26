@@ -112,156 +112,42 @@
 
   <!-- Best selling -->
 
-  <div class="container">
+  <div class="container-fluid">
     <div class="section-title">
       <h2> <span> پرفروش ترین محصولات </span> </h2>
     </div>
     <hr class="v2">
     <br>
     <div class="row">
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست </span>
+      <div id="mostSelling" class="owl-carousel owl-theme">
 
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
+        <div class="item">
+          <div class="col-lg-12">
+            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:center;">
+              <div class="blury text-center">
+                <h5> خانه - معمولی </h5>
+                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
+                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 50,000 تومان </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست </span>
 
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
+        <div class="item">
+          <div class="col-lg-12">
+            <div class="mostSelling" style="background-image:url('/img/thumbnails/horse.jpg');background-position:left;">
+              <div class="blury text-center">
+                <span class="off">
+                  -20%
+                </span>
+                <h5> اسب - معمولی </h5>
+                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
+                <a href="#" class="btn btn-custom btn-pred" style="margin-top:20px;"> 30,000 تومان </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست </span>
 
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست 2222</span>
-
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست </span>
-
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-2">
-        <div class="box shop">
-          <div class="thumbnail">
-            <img src="{{asset('img/thumbnails/house.jpg')}}" width="100%" alt="">
-          </div>
-          <div class="body">
-            <div class="title">
-              <span> خانه </span>
-            </div>
-            <hr class="v2">
-            <span> تست تست تست تست تست تست تست تست تست تست </span>
-
-            <div class="price">
-              <span style="text-decoration:line-through"> 10,000 تومان </span>
-              <br>
-              <span style="color: #ff5858;"> 8,000 تومان </span>
-            </div>
-
-            <div class="button">
-              <a href="#" class="btn btn-custom btn-green"> <span class="btn-icon"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </span> خرید </a>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
