@@ -23,34 +23,31 @@
     <br>
     <div class="row">
       <div id="mostSelling" class="owl-carousel owl-theme">
-
-        <div class="item">
-          <div class="col-lg-12">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:center;">
-              <div class="blury text-center">
-                <h5> خانه - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 50,000 تومان </a>
+        @foreach ($mostSelling as $v)
+          <div class="item">
+            <div class="col-lg-12">
+              <div class="mostSelling" style="background-image:url('/img/products/{{$v->image}}');background-position:center;">
+                <div class="blury text-center">
+                  @if ($v->off)
+                    <span class="off">
+                      -{{$v->off}}%
+                    </span>
+                  @endif
+                  <h5> {{$v->name}} </h5>
+                  <small> {{$v->details}} </small>
+                  <a href="#" class="btn btn-custom {{$v->off ? 'btn-pred' : 'btn-green'}}" style="margin-top:20px;">
+                    @if ($v->off)
+                      {{number_format($v->price - (($v->price * $v->off) / 100))}}
+                    @else
+                      {{number_format($v->price)}}
+                    @endif
+                     تومان
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="item">
-          <div class="col-lg-12">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/horse.jpg');background-position:left;">
-              <div class="blury text-center">
-                <span class="off">
-                  -20%
-                </span>
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-pred" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        @endforeach
       </div>
     </div>
   </div>
@@ -89,14 +86,10 @@
             <div class="view-controll">
               <p> <i class="fas fa-align-left"></i> دسته بندی: </p>
               <div class="custom-checkbox" role="group" aria-label="Basic checkbox toggle button group">
-                <input name="category[]" value="horse" type="checkbox" class="btn-check" id="category1" autocomplete="off">
-                <label class="btn btn-outline-primary" for="category1"> اسب </label>
-
-                <input name="category[]" value="house" type="checkbox" class="btn-check" id="category2" autocomplete="off">
-                <label class="btn btn-outline-primary" for="category2"> خانه </label>
-
-                <input name="category[]" value="coin" type="checkbox" class="btn-check" id="category3" autocomplete="off">
-                <label class="btn btn-outline-primary" for="category3"> سکه </label>
+                @foreach ($categories as $v)
+                  <input name="category[]" value="{{$v->id}}" type="checkbox" class="btn-check" id="category{{$v->id}}" autocomplete="off">
+                  <label class="btn btn-outline-primary" for="category{{$v->id}}"> {{$v->name}} </label>
+                @endforeach
               </div>
             </div>
 
@@ -122,82 +115,29 @@
         <hr>
         <br>
         <div class="row">
-          <div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/horse.jpg');background-position:left;">
-              <div class="blury text-center">
-                <span class="off">
-                  -20%
-                </span>
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-pred" style="margin-top:20px;"> 30,000 تومان </a>
+          @foreach ($products as $v)
+            <div class="col-3">
+              <div class="mostSelling" style="background-image:url('/img/products/{{$v->image}}');background-position:center;">
+                <div class="blury text-center">
+                  @if ($v->off)
+                    <span class="off">
+                      -{{$v->off}}%
+                    </span>
+                  @endif
+                  <h5> {{$v->name}} </h5>
+                  <small> {{$v->details}} </small>
+                  <a href="#" class="btn btn-custom {{$v->off ? 'btn-pred' : 'btn-green'}}" style="margin-top:20px;">
+                    @if ($v->off)
+                      {{number_format($v->price - (($v->price * $v->off) / 100))}}
+                    @else
+                      {{number_format($v->price)}}
+                    @endif
+                     تومان
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:left;">
-              <div class="blury text-center">
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/horse.jpg');background-position:left;">
-              <div class="blury text-center">
-                <span class="off">
-                  -20%
-                </span>
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-pred" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:left;">
-              <div class="blury text-center">
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div><div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:left;">
-              <div class="blury text-center">
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div><div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:left;">
-              <div class="blury text-center">
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/house.jpg');background-position:left;">
-              <div class="blury text-center">
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3">
-            <div class="mostSelling" style="background-image:url('/img/thumbnails/horse.jpg');background-position:left;">
-              <div class="blury text-center">
-                <h5> اسب - معمولی </h5>
-                <small> توضیحات محصول در این قسمت قرار میگیرد </small>
-                <a href="#" class="btn btn-custom btn-green" style="margin-top:20px;"> 30,000 تومان </a>
-              </div>
-            </div>
-          </div>
+          @endforeach
         </div>
       </div>
     </div>
