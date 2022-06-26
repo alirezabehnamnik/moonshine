@@ -19,6 +19,7 @@ class CreateOptionsTable extends Migration
             $table->string('value');
             $table->integer('price');
             $table->unsignedSmallInteger('enabled')->default(1);
+            $table->softDeletes();
             $table->timestamps();
         });
     }
