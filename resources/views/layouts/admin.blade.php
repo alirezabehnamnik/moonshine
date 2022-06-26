@@ -72,7 +72,7 @@
                 </div>
                 <ul class="sub-menu">
                   <li><a href="{{route('categories')}}"> دسته بندی ها </a></li>
-                  <li><a href="#"> خصوصیات </a></li>
+                  <li><a href="{{route('options')}}"> خصوصیات </a></li>
                 </ul>
               </li>
 

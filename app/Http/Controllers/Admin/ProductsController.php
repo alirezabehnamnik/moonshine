@@ -22,7 +22,7 @@ class ProductsController extends Controller
     public function add()
     {
       $categories = Category::orderBy('order', 'ASC')->get();
-      $options = Option::where('enabled', 1)->get();
+      $options = Option::get();
       return view('admin.products.add', ['categories' => $categories, 'options' => $options]);
     }
 
@@ -65,7 +65,7 @@ class ProductsController extends Controller
     {
       $data = Product::find($id);
       $categories = Category::orderBy('order', 'ASC')->get();
-      $options = Option::where('enabled', 1)->get();
+      $options = Option::get();
       return view('admin.products.edit', ['data' => $data, 'categories' => $categories, 'options' => $options]);
     }
 
@@ -162,6 +162,62 @@ class ProductsController extends Controller
       $sql = Category::find($id)->delete();
       if ($sql) {
         notify()->success('دسته بندی با موفقیت حذف شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function oindex()
+    {
+      $data = Option::paginate(20);
+      return view('admin.products.options.index', ['data' => $data]);
+    }
+
+    public function oadd()
+    {
+      return view('admin.products.options.add');
+    }
+
+    public function osave(Request $request)
+    {
+      $sql = Option::create([
+        'name' => $request->name,
+        'value' => $request->value,
+        'price' => $request->price
+      ]);
+      if ($sql) {
+        notify()->success('خصوصیات با موفقیت افزوده شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function oedit($id)
+    {
+      $data = Option::find($id);
+      return view('admin.products.options.edit', ['data' => $data]);
+    }
+
+    public function osaveEdit(Request $request, $id)
+    {
+      unset($request['_token']);
+
+      $sql = Option::find($id)->update($request->all());
+      if ($sql) {
+        notify()->success('خصوصیات با موفقیت ویرایش شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function odelete($id)
+    {
+      $sql = Option::find($id)->delete();
+      if ($sql) {
+        notify()->success('خصوصیات با موفقیت حذف شد.', 'موفقیت آمیز');
         return redirect()->back();
       }
       notify()->preset('error');

@@ -56,4 +56,14 @@ Route::group(['prefix' => 'admin'] , function(){
     Route::get('delete/{id}', [Controllers\Admin\ProductsController::class, 'cdelete'])->name('delete.category');
   });
 
+  // Options
+  Route::group(['prefix' => 'options', 'middleware' => 'admin'] , function(){
+    Route::get('/', [Controllers\Admin\ProductsController::class, 'oindex'])->name('options');
+    Route::get('add', [Controllers\Admin\ProductsController::class, 'oadd'])->name('add.option');
+    Route::post('save', [Controllers\Admin\ProductsController::class, 'osave'])->name('save.option');
+    Route::get('edit/{id}', [Controllers\Admin\ProductsController::class, 'oedit'])->name('edit.option');
+    Route::post('edit/{id}/save', [Controllers\Admin\ProductsController::class, 'osaveEdit'])->name('save.edit.option');
+    Route::get('delete/{id}', [Controllers\Admin\ProductsController::class, 'odelete'])->name('delete.option');
+  });
+
 });

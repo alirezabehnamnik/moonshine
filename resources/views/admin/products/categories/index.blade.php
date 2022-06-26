@@ -4,7 +4,7 @@
 
 <div class="row">
   <div class="top-bar">
-    <i class="fas fa-list" aria-hidden="true"></i> محصولات
+    <i class="fas fa-list-ul" aria-hidden="true"></i> دسته بندی ها
   </div>
   <hr>
   <div class="col-12">
