@@ -3,10 +3,11 @@
 @section('content')
 
 <div class="row">
+  <div class="top-bar">
+    <i class="fas fa-list" aria-hidden="true"></i> محصولات
+  </div>
+  <hr>
   <div class="col-12">
-    <h4> <i class="fas fa-list" aria-hidden="true"></i> محصولات </h4>
-    <hr>
-
     <div class="row">
       <div class="col-12">
         <a href="{{route('add.product')}}" class="btn btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> افزودن محصول </a>
@@ -83,6 +84,9 @@
         </table>
       </div>
     </div>
+
+    {{$data->links()}}
+
   </div>
 </div>
 

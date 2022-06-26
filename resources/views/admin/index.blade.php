@@ -3,9 +3,11 @@
 @section('content')
 
 <div class="row">
+  <div class="top-bar">
+    <i class="fas fa-border-all" aria-hidden="true"></i> داشبورد
+  </div>
+  <hr>
   <div class="col-12">
-    <h4> <i class="fas fa-border-all" aria-hidden="true"></i> داشبورد </h4>
-    <hr>
     <div class="row">
 
       <div class="col-3">

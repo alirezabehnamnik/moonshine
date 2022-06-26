@@ -15408,3 +15408,10 @@ hr.v2 {
 .notify {
   z-index: 10 !important;
 }
+
+.top-bar {
+  background: #11101d;
+  color: #FFF;
+  padding: 20px 10px;
+  font-size: 22px;
+}
