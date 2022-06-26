@@ -36,6 +36,7 @@ Route::group(['prefix' => 'admin'] , function(){
   // Dashboard
   Route::get('/', [Controllers\Admin\IndexController::class, 'index'])->name('admin')->middleware('admin');
 
+  // Products
   Route::group(['prefix' => 'products', 'middleware' => 'admin'] , function(){
     Route::get('/', [Controllers\Admin\ProductsController::class, 'index'])->name('products');
     Route::get('add', [Controllers\Admin\ProductsController::class, 'add'])->name('add.product');
@@ -43,6 +44,16 @@ Route::group(['prefix' => 'admin'] , function(){
     Route::get('edit/{id}', [Controllers\Admin\ProductsController::class, 'edit'])->name('edit.product');
     Route::post('edit/{id}/save', [Controllers\Admin\ProductsController::class, 'saveEdit'])->name('save.edit.product');
     Route::get('delete/{id}', [Controllers\Admin\ProductsController::class, 'delete'])->name('delete.product');
+  });
+
+  // Categories
+  Route::group(['prefix' => 'categories', 'middleware' => 'admin'] , function(){
+    Route::get('/', [Controllers\Admin\ProductsController::class, 'cindex'])->name('categories');
+    Route::get('add', [Controllers\Admin\ProductsController::class, 'cadd'])->name('add.category');
+    Route::post('save', [Controllers\Admin\ProductsController::class, 'csave'])->name('save.category');
+    Route::get('edit/{id}', [Controllers\Admin\ProductsController::class, 'cedit'])->name('edit.category');
+    Route::post('edit/{id}/save', [Controllers\Admin\ProductsController::class, 'csaveEdit'])->name('save.edit.category');
+    Route::get('delete/{id}', [Controllers\Admin\ProductsController::class, 'cdelete'])->name('delete.category');
   });
 
 });

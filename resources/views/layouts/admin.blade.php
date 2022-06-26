@@ -71,7 +71,7 @@
                   <i class="fas fa-chevron-down arrow" aria-hidden="true"></i>
                 </div>
                 <ul class="sub-menu">
-                  <li><a href="#"> دسته بندی ها </a></li>
+                  <li><a href="{{route('categories')}}"> دسته بندی ها </a></li>
                   <li><a href="#"> خصوصیات </a></li>
                 </ul>
               </li>

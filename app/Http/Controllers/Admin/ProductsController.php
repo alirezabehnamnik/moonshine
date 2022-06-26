@@ -112,4 +112,59 @@ class ProductsController extends Controller
       notify()->preset('error');
       return redirect()->back();
     }
+
+    public function cindex()
+    {
+      $data = Category::orderBy('order', 'ASC')->paginate(20);
+      return view('admin.products.categories.index', ['data' => $data]);
+    }
+
+    public function cadd()
+    {
+      return view('admin.products.categories.add');
+    }
+
+    public function csave(Request $request)
+    {
+      $sql = Category::create([
+        'name' => $request->name,
+        'order' => $request->order
+      ]);
+      if ($sql) {
+        notify()->success('دسته بندی با موفقیت افزوده شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function cedit($id)
+    {
+      $data = Category::find($id);
+      return view('admin.products.categories.edit', ['data' => $data]);
+    }
+
+    public function csaveEdit(Request $request, $id)
+    {
+      unset($request['_token']);
+
+      $sql = Category::find($id)->update($request->all());
+      if ($sql) {
+        notify()->success('دسته بندی با موفقیت ویرایش شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
+
+    public function cdelete($id)
+    {
+      $sql = Category::find($id)->delete();
+      if ($sql) {
+        notify()->success('دسته بندی با موفقیت حذف شد.', 'موفقیت آمیز');
+        return redirect()->back();
+      }
+      notify()->preset('error');
+      return redirect()->back();
+    }
 }
