@@ -35,14 +35,23 @@
                   @endif
                   <h5> {{$v->name}} </h5>
                   <small> {{$v->details}} </small>
-                  <a href="#" class="btn btn-custom {{$v->off ? 'btn-pred' : 'btn-green'}}" style="margin-top:20px;">
-                    @if ($v->off)
-                      {{number_format($v->price - (($v->price * $v->off) / 100))}}
-                    @else
-                      {{number_format($v->price)}}
-                    @endif
-                     تومان
-                  </a>
+                  <hr>
+                  <div class="row">
+                    <div class="col-12 fab-row">
+                      <span>
+                        @if ($v->off)
+                          <del> {{number_format($v->price)}} تومان </del>
+                          <br />
+                          {{number_format($v->price - (($v->price * $v->off) / 100))}} تومان
+                        @else
+                          {{number_format($v->price)}} تومان
+                        @endif
+                      </span>
+                      <a href="{{route('show.product', ['id' => $v->id])}}" class="btn fab btn-green" data-bs-toggle="tooltip" data-bs-placement="top" title="خرید">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -126,14 +135,23 @@
                   @endif
                   <h5> {{$v->name}} </h5>
                   <small> {{$v->details}} </small>
-                  <a href="#" class="btn btn-custom {{$v->off ? 'btn-pred' : 'btn-green'}}" style="margin-top:20px;">
-                    @if ($v->off)
-                      {{number_format($v->price - (($v->price * $v->off) / 100))}}
-                    @else
-                      {{number_format($v->price)}}
-                    @endif
-                     تومان
-                  </a>
+                  <hr>
+                  <div class="row">
+                    <div class="col-12 fab-row">
+                      <span>
+                        @if ($v->off)
+                          <del> {{number_format($v->price)}} تومان </del>
+                          <br />
+                          {{number_format($v->price - (($v->price * $v->off) / 100))}} تومان
+                        @else
+                          {{number_format($v->price)}} تومان
+                        @endif
+                      </span>
+                      <a href="{{route('show.product', ['id' => $v->id])}}" class="btn fab btn-green" data-bs-toggle="tooltip" data-bs-placement="top" title="خرید">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
