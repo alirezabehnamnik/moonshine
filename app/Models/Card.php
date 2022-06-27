@@ -15,7 +15,7 @@ class Card extends Model
     protected $table = 'card';
 
     protected $fillable = [
-        'user_id', 'products', 'options', 'details'
+        'user_id', 'product_id', 'quantity', 'options', 'details'
     ];
 
     protected $casts = [
