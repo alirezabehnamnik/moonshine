@@ -16,8 +16,22 @@
         </div>
 
         <div class="mb-3">
+          <label for="type" class="form-label"> <i class="fas fa-check-to-slot" aria-hidden="true"></i> نوع </label>
+          <select class="form-control" name="type" required>
+            <option value="checkbox" {{$data->type == 'checkbox' ? 'selected' : ''}}> گزینه </option>
+            <option value="radio" {{$data->type == 'radio' ? 'selected' : ''}}> گزینه رادیوی </option>
+            <option value="select" {{$data->type == 'select' ? 'selected' : ''}}> لیست </option>
+          </select>
+        </div>
+
+        <div class="mb-3 form-check form-switch">
+          <input type="checkbox" name="required" value="1" class="form-check-input" id="required" {{$data->required ? 'checked' : ''}}>
+          <label class="form-check-label" for="required"> فیلد اجباری است؟ </label>
+        </div>
+
+        <div class="mb-3">
           <label for="value" class="form-label"> <i class="fas fa-biohazard" aria-hidden="true"></i> مقدار </label>
-          <input type="text" value="{{$data->value}}" name="value" class="form-control" id="value" required>
+          <input type="text" value="{{implode(',', $data->value)}}" name="value" class="form-control" id="value" required>
         </div>
 
         <div class="mb-3">

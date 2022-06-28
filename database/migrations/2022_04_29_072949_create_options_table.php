@@ -16,9 +16,10 @@ class CreateOptionsTable extends Migration
         Schema::create('options', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('type')->default('text');
+            $table->unsignedSmallInteger('required')->default(0);
             $table->string('value');
             $table->integer('price');
-            $table->unsignedSmallInteger('enabled')->default(1);
             $table->softDeletes();
             $table->timestamps();
         });

@@ -15,7 +15,11 @@ class Option extends Model
     protected $table = 'options';
 
     protected $fillable = [
-        'product_id', 'name', 'value', 'price', 'enabled'
+        'product_id', 'name', 'type', 'required', 'value', 'price', 'enabled'
+    ];
+
+    protected $casts = [
+      'value' => 'array',
     ];
 
     public function Product()

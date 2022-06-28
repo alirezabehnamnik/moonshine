@@ -16,6 +16,20 @@
         </div>
 
         <div class="mb-3">
+          <label for="type" class="form-label"> <i class="fas fa-check-to-slot" aria-hidden="true"></i> نوع </label>
+          <select class="form-control" name="type" required>
+            <option value="checkbox"> گزینه </option>
+            <option value="radio"> گزینه رادیوی </option>
+            <option value="select"> لیست </option>
+          </select>
+        </div>
+
+        <div class="mb-3 form-check form-switch">
+          <input type="checkbox" name="required" value="1" class="form-check-input" id="required">
+          <label class="form-check-label" for="required"> فیلد اجباری است؟ </label>
+        </div>
+
+        <div class="mb-3">
           <label for="value" class="form-label"> <i class="fas fa-biohazard" aria-hidden="true"></i> مقدار </label>
           <input type="text" name="value" class="form-control" id="value" required>
         </div>

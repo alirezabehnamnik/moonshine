@@ -181,11 +181,20 @@ class ProductsController extends Controller
 
     public function osave(Request $request)
     {
+      $request['value'] = explode(',', $request['value']);
+
+      if (!$request['required']) {
+        $request['required'] = 0;
+      }
+
       $sql = Option::create([
         'name' => $request->name,
+        'type' => $request->type,
+        'required' => $request->required,
         'value' => $request->value,
         'price' => $request->price
       ]);
+
       if ($sql) {
         notify()->success('خصوصیات با موفقیت افزوده شد.', 'موفقیت آمیز');
         return redirect()->back();
@@ -203,6 +212,11 @@ class ProductsController extends Controller
     public function osaveEdit(Request $request, $id)
     {
       unset($request['_token']);
+      if (!$request['required']) {
+        $request['required'] = 0;
+      }
+
+      $request['value'] = explode(',', $request['value']);
 
       $sql = Option::find($id)->update($request->all());
       if ($sql) {

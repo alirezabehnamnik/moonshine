@@ -19,6 +19,8 @@
         <table class="table text-center table-bordered table-dark table-dark-custom table-responsive table-stripped table-hover">
           <thead>
             <th> نام </th>
+            <th> نوع </th>
+            <th> فیلد اجباری است؟ </th>
             <th> مقدار </th>
             <th> قیمت (تومان) </th>
             <th> عملیات </th>
@@ -27,7 +29,23 @@
             @foreach ($data as $v)
               <tr>
                 <td> {{$v->name}} </td>
-                <td> {{$v->value}} </td>
+                <td>
+                     @if ($v->type == 'checkbox')
+                      گزینه
+                     @elseif ($v->type == 'radio')
+                      گزینه رادیوی
+                     @elseif ($v->type == 'select')
+                      لیست
+                     @endif
+                </td>
+                <td>
+                      @if ($v->required == 1)
+                       <span class="text-success"> <i class="fas fa-check" aria-hidden="true"></i> </span>
+                      @elseif ($v->required == 0)
+                       <span class="text-danger"> <i class="fas fa-times" aria-hidden="true"></i> </span>
+                      @endif
+                </td>
+                <td> {{implode(',', $v->value)}} </td>
                 <td> {{$v->price}} </td>
                 <td>
                      <a class="btn btn-primary" href="{{route('edit.option', ['id' => $v->id])}}"> <i class="fas fa-edit" aria-hidden="true"></i> ویرایش </a>
