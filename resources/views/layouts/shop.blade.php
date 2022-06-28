@@ -141,7 +141,7 @@
               </div>
           </div>
       </nav>
-      <img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg);position:absolute;top: 0;" alt="">
+      <img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg);position:absolute;top: 0;z-index: -1;" alt="">
         @yield('content')
 
         <br>
