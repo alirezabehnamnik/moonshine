@@ -187,8 +187,13 @@
             <div class="col-12" id="options">
 
             </div>
-          </div>
 
+            <div class="col-12">
+              <label for="details" class="form-label"> <i class="fas fa-file-signature"></i> توضیحات (اختیاری) </label>
+              <textarea name="name" class="form-control" rows="4" id="details"></textarea>
+            </div>
+          </div>
+          <br />
           <p id="finalPrice" data-price="" class="text-warning text-end"> </p>
 
         </div>
