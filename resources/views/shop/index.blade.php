@@ -47,9 +47,9 @@
                           {{number_format($v->price)}} تومان
                         @endif
                       </span>
-                      <a href="{{route('show.product', ['id' => $v->id])}}" class="btn fab btn-green" data-bs-toggle="tooltip" data-bs-placement="top" title="خرید">
+                      <button class="btn fab btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
                         <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                      </a>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -147,9 +147,7 @@
                           {{number_format($v->price)}} تومان
                         @endif
                       </span>
-                      <a href="{{route('show.product', ['id' => $v->id])}}" class="btn fab btn-green" data-bs-toggle="tooltip" data-bs-placement="top" title="خرید">
-                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                      </a>
+
                     </div>
                   </div>
                 </div>
@@ -162,6 +160,72 @@
   </div>
 
 </div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content modal-custom">
+      <form method="POST" action="{{route('add.cart')}}" enctype="multipart/form-data">
+        @csrf
+        <div class="modal-header">
+          <h5 class="modal-title" id="title">  </h5>
+        </div>
+
+        <div class="modal-body">
+          <img src="" id="image" width="100%" alt="">
+          <br />
+          <br />
+          <p id="price"> </p>
+          <p id="details"></p>
+          <input type="hidden" id="id" name="product_id">
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="quantity" class="form-label"> <i class="fas fa-pencil" aria-hidden="true"></i> تعداد </label>
+              <input type="number" onchange="updatePrice()" min="1" max="10" value="1" name="quantity" class="form-control" id="quantity" required>
+            </div>
+
+            <div class="col-12" id="options">
+
+            </div>
+          </div>
+
+          <p id="finalPrice" data-price="" class="text-warning text-end"> </p>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal"> <i class="fas fa-times" aria-hidden="true"></i> لغو </button>
+          <button type="button" class="btn btn-success"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> افزودن به سبد خرید </button>
+        </div>
+    </form>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  function updatePrice() {
+    var finalPrice = $('#finalPrice').attr('data-price');
+    var quantity = $('#quantity').val();
+    finalPrice = +finalPrice * +quantity;
+    // Select
+    var e = document.getElementById("selectList");;
+    var val = e.options[e.selectedIndex].value;
+    if (val != '') {
+      finalPrice = +e.getAttribute('data-price') + +finalPrice;
+    }
+    // Radio
+    var radio = $('input[type=radio]:checked');
+    if (radio.length > 0 && radio.val() != 0) {
+      finalPrice = +radio.attr('data-price') + +finalPrice;
+    }
+    // Checkbox
+    var checkbox = document.getElementsByClassName("price");
+    if ($(checkbox).is(':checked')) {
+      finalPrice = +$(checkbox).attr('data-price') + +finalPrice;
+    }
+    $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(finalPrice) + ' تومان');
+  }
+</script>
 
 <br>
 <br>

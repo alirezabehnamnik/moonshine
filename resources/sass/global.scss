@@ -402,3 +402,14 @@ hr.v2 {
    padding: 50%;
   }
 }
+
+.modal-custom {
+  background: #222;
+  border-radius: 35px;
+  & .modal-header {
+    border-color: #343434;
+  }
+  & .modal-footer {
+    border-color: #343434;
+  }
+}

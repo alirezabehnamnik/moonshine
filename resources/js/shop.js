@@ -18,7 +18,7 @@ $(document).ready(function() {
     }
   });
 
-  document.querySelectorAll("input").forEach((element) => {
+  document.querySelectorAll("input[text]").forEach((element) => {
     element.addEventListener("blur", (event) => {
       if (event.target.value != "") {
         event.target.nextElementSibling.classList.add("filled");
@@ -77,20 +77,91 @@ $(document).ready(function() {
         displayElement.innerHTML = slide1 + " تومان " + slide2 + " تومان ";
   }
 
-window.onload = function(){
+  window.onload = function(){
   // Initialize Sliders
   let sliderSections = document.getElementsByClassName("range-slider");
-      for( let x = 0; x < sliderSections.length; x++ ){
-        let sliders = sliderSections[x].getElementsByTagName("input");
-        for( let y = 0; y < sliders.length; y++ ){
-          if( sliders[y].type ==="range" ){
-            sliders[y].oninput = getVals;
-            // Manually trigger event first time to display values
-            sliders[y].oninput();
-          }
+    for( let x = 0; x < sliderSections.length; x++ ){
+      let sliders = sliderSections[x].getElementsByTagName("input");
+      for( let y = 0; y < sliders.length; y++ ){
+        if( sliders[y].type ==="range" ){
+          sliders[y].oninput = getVals;
+          // Manually trigger event first time to display values
+          sliders[y].oninput();
         }
       }
-}
+    }
+  }
+
+  $('.showModal').click(function() {
+    const id = $(this).attr('data-id');
+    const image = $(this).attr('data-image');
+    $.ajax({
+      url: 'shop/product_details/'+id,
+      type: 'GET',
+      data: {
+        "id": id
+      },
+      success:function(data) {
+        let d = data[0];
+        $('#title').html("خرید "+d.data.name);
+        $('#image').attr('src', image);
+        $('#image').attr('alt', d.data.name);
+        $('#details').html(d.data.details);
+        $('#price').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
+        $('#id').val(d.data.id);
+        $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
+        $('#finalPrice').attr('data-price', d.data.price);
+        let op = "";
+        let title = `<span> <i class="fas fa-list-check" aria-hidden="true"></i> گزینه ها </span> <br /> <br />`;
+        $.each(d.options, function(k, v) {
+
+            // If it's Select
+            if (v.type == 'select') {
+              op += '<div class="col-12 mb-3"> ' + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): <select id="selectList" onchange="updatePrice()" data-price="'+ v.price +'" class="form-control" name="options[]"> <option value=""> هیچکدام </option> ';
+              $.each(v.value, function(a, b) {
+                op += '<option value="' + b + '">' + b + '</option>';
+              });
+              op += `</select> </div>`;
+            }
+
+            // If it's Radio
+            if (v.type == 'radio') {
+              op += '<div class="col-12 mb-3"> ' + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): ';
+              op += `<div class="form-check form-check-inline">
+                <input class="form-check-input" onchange="updatePrice()" type="radio" name="options[]" id="radio0" value="0" checked>
+                <label class="form-check-label" for="radio0"> هیچکدام </label>
+              </div>`;
+              $.each(v.value, function(a, b) {
+                op += `
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" onchange="updatePrice()" data-price="${v.price}" type="radio" name="options[]" id="radio${b}" value="${b}">
+                  <label class="form-check-label" for="radio${b}">${b}</label>
+                </div>
+                `;
+              });
+              op += `</div>`;
+            }
+
+            // If it's checkbox
+            if (v.type == 'checkbox') {
+              op += '<div class="col-12 mb-3"> ' + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): ';
+              $.each(v.value, function(a, b) {
+                op += `
+                <div class="mb-3 form-check form-check-inline">
+                  <input type="checkbox" name="options[]" onchange="updatePrice()" data-price="${v.price}" value="${b}" class="form-check-input price" id="check${b}">
+                  <label class="form-check-label" for="check${b}"> ${b} </label>
+                </div>
+                `;
+              });
+              op += `</div>`;
+            }
+
+            $('#options').html(title + op);
+        });
+
+      }
+    });
+  });
 
 
 });
