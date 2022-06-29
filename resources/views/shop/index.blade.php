@@ -164,8 +164,8 @@
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="title" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content modal-custom">
-      <form method="POST" action="{{route('add.cart')}}" enctype="multipart/form-data">
-        @csrf
+      <form id="addToCardForm">
+
         <div class="modal-header">
           <h5 class="modal-title" id="title">  </h5>
         </div>
@@ -176,12 +176,14 @@
           <br />
           <p id="price"> </p>
           <p id="details"></p>
-          <input type="hidden" id="id" name="product_id">
+          <input type="hidden" id="product_id" name="product_id">
+          <input type="hidden" id="token" name="_token" value="{{ csrf_token() }}">
 
           <div class="row g-3">
             <div class="col-12">
               <label for="quantity" class="form-label"> <i class="fas fa-pencil" aria-hidden="true"></i> تعداد </label>
               <input type="number" onchange="updatePrice()" min="1" max="10" value="1" name="quantity" class="form-control" id="quantity" required>
+              <span class="text-danger" id="quantity-error"></span>
             </div>
 
             <div class="col-12" id="options">
@@ -189,8 +191,9 @@
             </div>
 
             <div class="col-12">
-              <label for="details" class="form-label"> <i class="fas fa-file-signature"></i> توضیحات (اختیاری) </label>
-              <textarea name="name" class="form-control" rows="4" id="details"></textarea>
+              <label for="detailsInput" class="form-label"> <i class="fas fa-file-signature"></i> توضیحات (اختیاری) </label>
+              <textarea name="name" class="form-control" rows="4" id="detailsInput"></textarea>
+              <span class="text-danger" id="details-error"></span>
             </div>
           </div>
           <br />
@@ -200,7 +203,7 @@
 
         <div class="modal-footer">
           <button type="button" class="btn btn-danger" data-bs-dismiss="modal"> <i class="fas fa-times" aria-hidden="true"></i> لغو </button>
-          <button type="button" class="btn btn-success"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> افزودن به سبد خرید </button>
+          <button type="submit" class="btn btn-success"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> افزودن به سبد خرید </button>
         </div>
     </form>
     </div>

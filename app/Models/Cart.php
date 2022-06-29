@@ -8,18 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\Product;
 
-class Card extends Model
+class Cart extends Model
 {
     use HasFactory;
 
-    protected $table = 'card';
+    protected $table = 'cart';
 
     protected $fillable = [
         'user_id', 'product_id', 'quantity', 'options', 'details'
-    ];
-
-    protected $casts = [
-        'products' => 'array',
     ];
 
     public function User()

@@ -42,6 +42,10 @@ a:hover {
   font-family: "ISans" !important;
 }
 
+.required {
+  color: red;
+}
+
 li {
   list-style: none;
 }
@@ -412,4 +416,8 @@ hr.v2 {
   & .modal-footer {
     border-color: #343434;
   }
+}
+
+.notify {
+  z-index: 1030 !important;
 }

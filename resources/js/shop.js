@@ -92,6 +92,7 @@ $(document).ready(function() {
     }
   }
 
+  // Add to Card modal
   $('.showModal').click(function() {
     const id = $(this).attr('data-id');
     const image = $(this).attr('data-image');
@@ -108,53 +109,59 @@ $(document).ready(function() {
         $('#image').attr('alt', d.data.name);
         $('#details').html(d.data.details);
         $('#price').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
-        $('#id').val(d.data.id);
+        $('#product_id').val(d.data.id);
         $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
         $('#finalPrice').attr('data-price', d.data.price);
         let op = "";
         let title = `<span> <i class="fas fa-list-check" aria-hidden="true"></i> گزینه ها </span> <br /> <br />`;
         if (d.options.length != 0) {
           $.each(d.options, function(k, v) {
-
+            let required_star = '';
+            let required = '';
+              if (v.required != 0) {
+                required_star = '<span class="required"> * </span>';
+                required = 'required';
+              }
+              console.log(required);
               // If it's Select
               if (v.type == 'select') {
-                op += '<div class="col-12 mb-3"> ' + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): <select id="selectList" onchange="updatePrice()" data-price="'+ v.price +'" class="form-control" name="options[]"> <option value=""> هیچکدام </option> ';
+                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): <select id="selectList" onchange="updatePrice()" data-price="'+ v.price +'" class="form-control" name="select" '+ required +'> <option value=""> هیچکدام </option> ';
                 $.each(v.value, function(a, b) {
-                  op += '<option value="' + b + '">' + b + '</option>';
+                  op += '<option value="' + b + '-' + v.id + '">' + b + '</option>';
                 });
-                op += `</select> </div>`;
+                op += `</select> </div> <span class="text-danger" id="select-error"></span>`;
               }
 
               // If it's Radio
               if (v.type == 'radio') {
-                op += '<div class="col-12 mb-3"> ' + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): ';
+                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): ';
                 op += `<div class="form-check form-check-inline">
-                  <input class="form-check-input" onchange="updatePrice()" type="radio" name="options[]" id="radio0" value="0" checked>
+                  <input class="form-check-input" onchange="updatePrice()" type="radio" name="radio" id="radio0" value="0" checked>
                   <label class="form-check-label" for="radio0"> هیچکدام </label>
                 </div>`;
                 $.each(v.value, function(a, b) {
                   op += `
                   <div class="form-check form-check-inline">
-                    <input class="form-check-input" onchange="updatePrice()" data-price="${v.price}" type="radio" name="options[]" id="radio${b}" value="${b}">
+                    <input class="form-check-input" onchange="updatePrice()" data-price="${v.price}" type="radio" name="radio" id="radio${b}" value="${b}-${v.id}" ${required}>
                     <label class="form-check-label" for="radio${b}">${b}</label>
                   </div>
                   `;
                 });
-                op += `</div>`;
+                op += `</div> <span class="text-danger" id="radio-error"></span>`;
               }
 
               // If it's checkbox
               if (v.type == 'checkbox') {
-                op += '<div class="col-12 mb-3"> ' + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): ';
+                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): ';
                 $.each(v.value, function(a, b) {
                   op += `
                   <div class="mb-3 form-check form-check-inline">
-                    <input type="checkbox" name="options[]" onchange="updatePrice()" data-price="${v.price}" value="${b}" class="form-check-input price" id="check${b}">
+                    <input type="checkbox" name="checkbox" onchange="updatePrice()" data-price="${v.price}" value="${b}-${v.id}" class="form-check-input price" id="check${b}" ${required}>
                     <label class="form-check-label" for="check${b}"> ${b} </label>
                   </div>
                   `;
                 });
-                op += `</div>`;
+                op += `</div> <span class="text-danger" id="checkbox-error"></span>`;
               }
               $('#options').html(title + op);
           });
@@ -167,5 +174,80 @@ $(document).ready(function() {
     });
   });
 
+  $('#addToCardForm').on('submit',function(e){
+    e.preventDefault();
+
+    const options = [];
+
+    let radio = $("input[type='radio'][name='radio']:checked");
+    if (radio.length > 0 && radio.val() != 0) {
+      let radio_array = [];
+      let radio_obj = {}
+      radio_array = radio.val().split('-');
+      radio_obj['id'] = radio_array[1];
+      radio_obj['value'] = radio_array[0];
+      options.push(radio_obj);
+    }
+
+    var e = document.getElementById("selectList");
+    if (e) {
+      let select = e.options[e.selectedIndex].value;
+      if (select != '') {
+        let select_array = [];
+        let select_obj = {}
+        select_array = select.split('-');
+        select_obj['id'] = select_array[1];
+        select_obj['value'] = select_array[0];
+        options.push(select_obj);
+      }
+    }
+
+    var checkbox = document.getElementsByClassName("price");
+    if ($(checkbox).is(':checked')) {
+      let checkbox_array = [];
+      let checkbox_obj = {};
+      let ck = [];
+      for(var i=0; checkbox[i]; ++i){
+        if(checkbox[i].checked){
+          checkbox_array = checkbox[i].value.split('-');
+          ck.push(checkbox_array[0]);
+        }
+      }
+      checkbox_obj['id'] = checkbox_array[1];
+      checkbox_obj['value'] = ck.toString();
+      options.push(checkbox_obj);
+    }
+
+    let quantity = $('#quantity').val();
+    let product_id = $('#product_id').val();
+    let details = $('#detailsInput').val();
+    let token = $('#token').val();
+
+    $.ajax({
+      url: "shop/cart/add",
+      type:"POST",
+      data:{
+        "_token": token,
+        product_id:product_id,
+        options:options,
+        quantity:quantity,
+        details:details,
+      },
+      success:function(res){
+        console.log('res',res);
+        location.reload();
+      },
+      error: function(err) {
+        console.log('err',err);
+        if (err.status == 401) {
+          window.location.replace("/login");
+        }
+        if (err.responseJSON.errors) {
+          $('#quantity-error').text(err.responseJSON.errors.quantity);
+        }
+       }
+     });
+
+  });
 
 });

@@ -28,7 +28,7 @@ Route::group(['prefix' => 'shop'] , function() {
 
     // Card
     Route::group(['prefix' => 'cart', 'middleware' => 'auth'] , function(){
-      Route::get('/add', [Controllers\Shop\IndexController::class, 'addToCard'])->name('add.cart');
+      Route::post('/add', [Controllers\Shop\IndexController::class, 'addToCart'])->name('add.cart');
     });
 });
 

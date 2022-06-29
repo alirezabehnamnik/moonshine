@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Option;
+use App\Models\Cart;
 
 class IndexController extends Controller
 {
@@ -41,25 +43,26 @@ class IndexController extends Controller
       dd($request->all());
     }
 
-    public function addToCard($id,$quantity,$options)
+    public function addToCart(Request $request)
     {
-        dd($id,$quantity,$options);
-        // $product = Product::findOrFail($id);
-        //
-        // $cart = session()->get('cart', []);
-        //
-        // if(isset($cart[$id])) {
-        //     $cart[$id]['quantity']++;
-        // } else {
-        //     $cart[$id] = [
-        //         "name" => $product->name,
-        //         "quantity" => 1,
-        //         "price" => $product->price,
-        //         "image" => $product->image
-        //     ];
-        // }
-        //
-        // session()->put('cart', $cart);
-        // return redirect()->back()->with('success', 'Product added to cart successfully!');
+        if ($request->options) {
+          $options = $request->options;
+          for ($i=0; $i < count($options) ; $i++) {
+            $data = Option::find($options[$i]['id']);
+            $options[$i]['price'] = $data->price;
+          }
+          $options = json_encode($options);
+        } else {
+          $options = null;
+        }
+        $sql = Cart::create([
+          'user_id' => Auth::user()->id,
+          'product_id' => $request->product_id,
+          'quantity' => $request->quantity,
+          'details' => $request->details,
+          'options' => $options,
+        ]);
+        notify()->success('محصول با موفقیت به سبد خرید اضافه شد.', 'موفقیت آمیز');
+        return response()->json(['success' => 'Done']);
     }
 }
