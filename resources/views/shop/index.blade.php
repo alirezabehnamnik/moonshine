@@ -208,10 +208,12 @@
     var quantity = $('#quantity').val();
     finalPrice = +finalPrice * +quantity;
     // Select
-    var e = document.getElementById("selectList");;
-    var val = e.options[e.selectedIndex].value;
-    if (val != '') {
-      finalPrice = +e.getAttribute('data-price') + +finalPrice;
+    var e = document.getElementById("selectList");
+    if (e) {
+      var val = e.options[e.selectedIndex].value;
+      if (val != '') {
+        finalPrice = +e.getAttribute('data-price') + +finalPrice;
+      }
     }
     // Radio
     var radio = $('input[type=radio]:checked');
