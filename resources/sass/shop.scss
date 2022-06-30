@@ -304,3 +304,34 @@ input[type=range]:focus::-ms-fill-upper {
   display: table;
   clear: both;
 }
+
+.main-box {
+  background: #323232;
+  border-radius: 5px;
+  color: #FFF;
+  padding: 10px;
+  .prow {
+    border-top: 1px solid rgba(102, 102, 102, 0.3);
+    padding: 10px 5px;
+    margin: 10px 0px;
+    position: relative;
+  }
+  .prow:first-child {
+    border-bottom: 0;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+  }
+
+  .remove {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    height: 20px;
+    width: 35px;
+  }
+}

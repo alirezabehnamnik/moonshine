@@ -26,10 +26,16 @@ Route::group(['prefix' => 'shop'] , function() {
     Route::get('/product_details/{id}', [Controllers\Shop\IndexController::class, 'productDetails']);
     Route::post('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
 
-    // Card
+    // Cart
     Route::group(['prefix' => 'cart', 'middleware' => 'auth'] , function(){
       Route::post('/add', [Controllers\Shop\IndexController::class, 'addToCart'])->name('add.cart');
       Route::get('/remove/{id}', [Controllers\Shop\IndexController::class, 'removeFromCart'])->name('remove.cart');
+    });
+
+    // Order
+    Route::group(['prefix' => 'order', 'middleware' => 'auth'] , function(){
+      Route::get('/', [Controllers\Shop\IndexController::class, 'order'])->name('order');
+      Route::post('/save', [Controllers\Shop\IndexController::class, 'saveOrder'])->name('save.order');
     });
 });
 

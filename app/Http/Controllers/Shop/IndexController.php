@@ -72,4 +72,20 @@ class IndexController extends Controller
       notify()->success('محصول با موفقیت از سبد خرید حذف شد.', 'موفقیت آمیز');
       return redirect()->back();
     }
+
+    public function order()
+    {
+      $data = Cart::where('user_id', Auth::user()->id)->get();
+      return view('shop.order', ['data' => $data]);
+    }
+
+    public function saveOrder(Request $request)
+    {
+      if (!$request->rules) {
+        notify()->error('شما باید قوانین و شرایط خرید را مطالعه و بپذیرید.', 'خطا!');
+        return redirect()->back();
+      }
+      $cart = Cart::where('user_id', Auth::user()->id)->get();
+      dd($request->all());
+    }
 }

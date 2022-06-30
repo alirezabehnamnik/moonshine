@@ -128,10 +128,10 @@
                                   </ul>
                                   <hr class="v2">
                                   <div class="mb-2"> مجموع: {{number_format($price)}} تومان </div>
-                                  <div class="btn btn-custom btn-pred">
+                                  <a href="{{route('order')}}" class="btn btn-custom btn-pred">
                                     <span class="btn-icon"> <i class="fas fa-sack-dollar"></i> </span>
                                     پرداخت
-                                  </div>
+                                  </a>
                                 @else
                                   <span> سبد خرید شما خالی است! </span>
                                 @endif
