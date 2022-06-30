@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models\User;
 use App\Models\Product;
+use App\Models\Option;
 
 class Cart extends Model
 {
@@ -26,6 +27,11 @@ class Cart extends Model
     public function Product()
     {
       return $this->hasOne(Product::class, 'id', 'product_id');
+    }
+
+    public function Option($id)
+    {
+      return Option::find($id);
     }
 
 }

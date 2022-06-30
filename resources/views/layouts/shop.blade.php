@@ -79,36 +79,62 @@
                           </a>
 
                           <div class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="cartDropdown">
-                              <div class="dropdown-item">
-                                <!-- <span> سبد خرید شما خالی است! </span> -->
-                                <table class="table table-bordered table-dark table-borderless">
-                                  <thead>
-                                    <th> # </th>
-                                    <th> نام کالا </th>
-                                    <th> تعداد </th>
-                                    <th> قیمت </th>
-                                  </thead>
-                                  <tbody>
-                                    <tr>
-                                      <td> 1 </td>
-                                      <td> خانه خانه خانه خانه </td>
-                                      <td> 1 </td>
-                                      <td> 50,000 </td>
-                                    </tr>
-                                    <tr>
-                                      <td> 2 </td>
-                                      <td> خانه </td>
-                                      <td> 1 </td>
-                                      <td> 60,000 </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                                <hr class="v2">
-                                مجموع: 110,000
-                                <div class="btn btn-custom btn-pred">
-                                  <span class="btn-icon"> <i class="fas fa-sack-dollar"></i> </span>
-                                  پرداخت
-                                </div>
+                              <div class="shopping-cart dropdown-item">
+                                @if ($cart)
+                                  @php
+                                   $price = 0;
+                                  @endphp
+                                  <ul class="shopping-cart-items">
+                                    @foreach ($cart as $v)
+                                      <li class="clearfix">
+                                        <img src="{{asset('/img/products/'.$v->Product->image)}}" width="70" height="70" alt="{{$v->Product->name}}" />
+                                        <span class="item-name"> {{$v->Product->name}} </span>
+                                        <span class="item-price">
+                                          @if ($v->Product->off)
+                                            {{number_format($v->Product->price - (($v->Product->price * $v->Product->off) / 100))}} تومان
+                                          @else
+                                            {{number_format($v->Product->price)}} تومان
+                                          @endif
+                                        </span>
+                                        <span class="item-quantity"> تعداد: {{$v->quantity}} </span>
+                                        <br>
+                                        <span class="item-quantity">
+                                          @if ($v->options)
+                                            @foreach (json_decode($v->options) as $k)
+                                              {{$v->Option($k->id)->name}}: {{$k->value}} (+{{number_format($k->price)}} تومان) <br />
+                                            @endforeach
+                                          @else
+                                           -
+                                          @endif
+                                        </span>
+                                        <div class="remove text-danger">
+                                          <a href="{{route('remove.cart', ['id' => $v->id])}}"> <i class="fas fa-times" aria-hidden="true"></i> </a>
+                                        </div>
+                                      </li>
+                                      @php
+                                        if ($v->Product->off) {
+                                          $pp = ($v->Product->price - (($v->Product->price * $v->Product->off) / 100)) * $v->quantity;
+                                        } else {
+                                          $pp = $v->Product->price * $v->quantity;
+                                        }
+                                        if ($v->options) {
+                                          foreach (json_decode($v->options) as $v) {
+                                            $pp = $pp + $v->price;
+                                          }
+                                        }
+                                        $price = $price + $pp;
+                                      @endphp
+                                    @endforeach
+                                  </ul>
+                                  <hr class="v2">
+                                  <div class="mb-2"> مجموع: {{number_format($price)}} تومان </div>
+                                  <div class="btn btn-custom btn-pred">
+                                    <span class="btn-icon"> <i class="fas fa-sack-dollar"></i> </span>
+                                    پرداخت
+                                  </div>
+                                @else
+                                  <span> سبد خرید شما خالی است! </span>
+                                @endif
                               </div>
 
                               <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">

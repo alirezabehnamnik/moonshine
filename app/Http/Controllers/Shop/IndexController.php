@@ -65,4 +65,11 @@ class IndexController extends Controller
         notify()->success('محصول با موفقیت به سبد خرید اضافه شد.', 'موفقیت آمیز');
         return response()->json(['success' => 'Done']);
     }
+
+    public function removeFromCart($id)
+    {
+      $data = Cart::find($id)->delete();
+      notify()->success('محصول با موفقیت از سبد خرید حذف شد.', 'موفقیت آمیز');
+      return redirect()->back();
+    }
 }
