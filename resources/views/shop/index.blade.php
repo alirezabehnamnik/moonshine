@@ -219,7 +219,7 @@
     var e = document.getElementById("selectList");
     if (e) {
       var val = e.options[e.selectedIndex].value;
-      if (val != '') {
+      if (val != 0) {
         finalPrice = +e.getAttribute('data-price') + +finalPrice;
       }
     }
@@ -229,9 +229,9 @@
       finalPrice = +radio.attr('data-price') + +finalPrice;
     }
     // Checkbox
-    var checkbox = document.getElementsByClassName("price");
-    if ($(checkbox).is(':checked')) {
-      finalPrice = +$(checkbox).attr('data-price') + +finalPrice;
+    var checkbox = $('input[type=checkbox]:checked');
+    if (checkbox.is(':checked')) {
+      finalPrice = +checkbox.attr('data-price') + +finalPrice;
     }
     $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(finalPrice) + ' تومان');
   }

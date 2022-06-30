@@ -104,14 +104,22 @@ $(document).ready(function() {
       },
       success:function(data) {
         let d = data[0];
+
         $('#title').html("خرید "+d.data.name);
         $('#image').attr('src', image);
         $('#image').attr('alt', d.data.name);
         $('#details').html(d.data.details);
-        $('#price').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
         $('#product_id').val(d.data.id);
-        $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
-        $('#finalPrice').attr('data-price', d.data.price);
+        let fprice = 0;
+        if (d.data.off) {
+          fprice = d.data.price - ((d.data.price * d.data.off) / 100);
+          $('#price').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت: <del> ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان </del> <span style="margin-right:10px;">' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(fprice) + ' تومان </span>');
+        } else {
+          fprice = d.data.price;
+          $('#price').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان');
+        }
+        $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(fprice) + ' تومان');
+        $('#finalPrice').attr('data-price', fprice);
         let op = "";
         let title = `<span> <i class="fas fa-list-check" aria-hidden="true"></i> گزینه ها </span> <br /> <br />`;
         if (d.options.length != 0) {
@@ -122,10 +130,9 @@ $(document).ready(function() {
                 required_star = '<span class="required"> * </span>';
                 required = 'required';
               }
-              console.log(required);
               // If it's Select
               if (v.type == 'select') {
-                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): <select id="selectList" onchange="updatePrice()" data-price="'+ v.price +'" class="form-control" name="select" '+ required +'> <option value=""> هیچکدام </option> ';
+                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price) + ' تومان): <select id="selectList" onchange="updatePrice()" data-price="'+ v.price +'" class="form-control" name="select" '+ required +'> <option value="0"> هیچکدام </option> ';
                 $.each(v.value, function(a, b) {
                   op += '<option value="' + b + '-' + v.id + '">' + b + '</option>';
                 });
