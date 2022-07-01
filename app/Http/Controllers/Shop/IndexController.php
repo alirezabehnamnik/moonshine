@@ -13,9 +13,29 @@ use App\Models\Cart;
 
 class IndexController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-      $products = Product::get();
+      if ($request->all()) {
+        if ($request->sort == 'cheapest') {
+          $products = Product::whereBetween('price', [$request->pr1, $request->pr2])->orderBy('price', 'ASC');
+        } elseif ($request->sort == 'expensive') {
+          $products = Product::whereBetween('price', [$request->pr1, $request->pr2])->orderBy('price', 'DESC');
+        } else {
+          $products = Product::whereBetween('price', [$request->pr1, $request->pr2]);
+        }
+
+        if ($request->name) {
+          $products = $products->where('name', 'like', '%'.$request->name.'%');
+        }
+
+        if ($request->category) {
+          $products = $products->whereIn('category_id', $request->category);
+        }
+
+        $products = $products->get();
+      } else {
+        $products = Product::get();
+      }
       $mostSelling = Product::where('is_top', 1)->get();
       $categories = Category::orderBy('order', 'ASC')->get();
       return view('shop.index', ['products' => $products, 'mostSelling' => $mostSelling, 'categories' => $categories]);
@@ -40,7 +60,8 @@ class IndexController extends Controller
 
     public function search(Request $request)
     {
-      dd($request->all());
+
+      return view('shop.index', ['products' => $products, 'mostSelling' => $mostSelling, 'categories' => $categories]);
     }
 
     public function addToCart(Request $request)

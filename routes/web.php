@@ -24,7 +24,7 @@ Route::get('/', [Controllers\HomeController::class, 'index'])->name('home');
 Route::group(['prefix' => 'shop'] , function() {
     Route::get('/', [Controllers\Shop\IndexController::class, 'index'])->name('shop');
     Route::get('/product_details/{id}', [Controllers\Shop\IndexController::class, 'productDetails']);
-    Route::post('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
+    // Route::get('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
 
     // Cart
     Route::group(['prefix' => 'cart', 'middleware' => 'auth'] , function(){

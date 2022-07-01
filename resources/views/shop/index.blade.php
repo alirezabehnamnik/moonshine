@@ -70,12 +70,12 @@
     <div class="row">
       <div class="col-lg-3">
         <div class="sidebar">
-          <form method="POST" action="{{ route('search') }}">
-            @csrf
+          <form action="{{route('shop')}}" id="searchForm" method="GET">
+
             <!-- Search text box -->
             <i class="fas fa-pencil" aria-hidden="true"></i> نام محصول:
             <div class="input-wrapper">
-              <input type="text" name="name" placeholder=" ">
+              <input type="text" id="name" value="{{request()->get('name')}}" name="name" placeholder=" ">
               <label for="search"> <i class="fas fa-magnifying-glass" aria-hidden="true"></i> جستجو </label>
             </div>
 
@@ -84,8 +84,8 @@
             <!-- Price range -->
             <p> <i class="fas fa-dollar" aria-hidden="true"></i> قیمت: </p>
             <div class="range-slider">
-              <input name="price-min" value="1000" min="1000" max="50000" step="500" type="range">
-              <input name="price-max" value="50000" min="1000" max="50000" step="500" type="range">
+              <input id="pr1" name="pr1" value="{{request()->get('pr1') ? request()->get('pr1') : '100000'}}" min="100000" max="500000" step="10000" type="range">
+              <input id="pr2" name="pr2" value="{{request()->get('pr2') ? request()->get('pr2') : '500000'}}" min="100000" max="500000" step="10000" type="range">
               <span class="rangeValues"></span>
             </div>
 
@@ -95,8 +95,15 @@
             <div class="view-controll">
               <p> <i class="fas fa-align-left"></i> دسته بندی: </p>
               <div class="custom-checkbox" role="group" aria-label="Basic checkbox toggle button group">
+                @php
+                  if (request()->get('category')) {
+                    $cat = request()->get('category');
+                  } else {
+                    $cat = [];
+                  }
+                @endphp
                 @foreach ($categories as $v)
-                  <input name="category[]" value="{{$v->id}}" type="checkbox" class="btn-check" id="category{{$v->id}}" autocomplete="off">
+                  <input name="category[]" value="{{$v->id}}" name="category" type="checkbox" class="btn-check categorySearch" id="category{{$v->id}}" {{in_array($v->id,$cat) ? 'checked' : ''}}>
                   <label class="btn btn-outline-primary" for="category{{$v->id}}"> {{$v->name}} </label>
                 @endforeach
               </div>
@@ -106,7 +113,6 @@
 
             <button type="submit" class="btn btn-custom btn-pred" style="width: 100%;"> اعمال </button>
 
-          </form>
         </div>
       </div>
       <div class="col-lg-9">
@@ -114,11 +120,13 @@
           <span> <i class="fas fa-shopping-basket" aria-hidden="true"></i> محصولات </span>
           <div class="view-controll">
             <i class="fas fa-align-left"></i> مرتب سازی:
-            <select class="" name="">
-              <option value=""> جدیدترین </option>
-              <option value=""> ارزان‌ترین </option>
-              <option value=""> گران‌ترین </option>
+            <select name="sort" id="sort" onchange="sortProducts(this)">
+              <option value="newest" {{request()->get('sort') == 'newest' ? 'selected' : ''}}> جدیدترین </option>
+              <option value="cheapest" {{request()->get('sort') == 'cheapest' ? 'selected' : ''}}> ارزان‌ترین </option>
+              <option value="expensive" {{request()->get('sort') == 'expensive' ? 'selected' : ''}}> گران‌ترین </option>
             </select>
+          </form>
+
           </div>
         </div>
         <hr>
@@ -147,7 +155,9 @@
                           {{number_format($v->price)}} تومان
                         @endif
                       </span>
-
+                      <button class="btn fab btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -234,6 +244,12 @@
       finalPrice = +checkbox.attr('data-price') + +finalPrice;
     }
     $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(finalPrice) + ' تومان');
+  }
+
+  function sortProducts(e) {
+    let searchForm = $('#searchForm');
+    console.log(searchForm);
+    searchForm.submit();
   }
 </script>
 
