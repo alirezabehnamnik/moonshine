@@ -335,3 +335,15 @@ input[type=range]:focus::-ms-fill-upper {
     width: 35px;
   }
 }
+
+.count {
+  position: absolute;
+  font-size: 11px;
+  background: #ff3b3b;
+  width: 16px;
+  height: 16px;
+  text-align: center;
+  color: #FFF;
+  border-radius: 50%;
+  padding: 1px;
+}

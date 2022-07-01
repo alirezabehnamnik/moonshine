@@ -74,6 +74,16 @@
                         </a>
                       @else
                         <li class="nav-item" id="cartDD">
+                          @php
+                            if ($cart) {
+                              $count = count($cart);
+                            } else {
+                              $count = 0;
+                            }
+                          @endphp
+                          <span class="count">
+                            {{$count}}
+                          </span>
                           <a id="cartDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                               <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                           </a>
