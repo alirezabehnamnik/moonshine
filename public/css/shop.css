@@ -15667,7 +15667,7 @@ hr.v2 {
   width: 100%;
 }
 
-.fab {
+.fabutton {
   border-radius: 100%;
   padding: 15px;
   position: relative;
@@ -15678,7 +15678,7 @@ hr.v2 {
   float: left;
   z-index: 1;
 }
-.fab::before {
+.fabutton::before {
   content: "";
   position: absolute;
   background: rgba(0, 0, 0, 0.3);
@@ -15693,7 +15693,7 @@ hr.v2 {
   height: 1px;
   margin: auto;
 }
-.fab:hover:before {
+.fabutton:hover:before {
   padding: 50%;
 }
 
