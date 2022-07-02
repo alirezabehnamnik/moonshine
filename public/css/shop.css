@@ -15677,6 +15677,8 @@ hr.v2 {
   left: 0;
   float: left;
   z-index: 1;
+  line-height: 1;
+  text-rendering: auto;
 }
 .fabutton::before {
   content: "";

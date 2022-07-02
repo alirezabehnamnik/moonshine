@@ -46,7 +46,7 @@
                           {{number_format($v->price)}} تومان
                         @endif
                       </span>
-                      <button class="btn fab btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
+                      <button class="btn fabutton btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
                         <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                       </button>
                     </div>
@@ -247,7 +247,6 @@
 
   function sortProducts(e) {
     let searchForm = $('#searchForm');
-    console.log(searchForm);
     searchForm.submit();
   }
 </script>

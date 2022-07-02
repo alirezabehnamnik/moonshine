@@ -121,29 +121,38 @@
     <div class="row">
       <div id="mostSelling" class="owl-carousel owl-theme">
         @foreach ($mostSelling as $v)
-          <div class="item">
-            <div class="col-lg-12">
-              <div class="mostSelling" style="background-image:url('/img/products/{{$v->image}}');background-position:center;">
-                <div class="blury text-center">
-                  @if ($v->off)
-                    <span class="off">
-                      -{{$v->off}}%
+        <div class="item">
+          <div class="col-lg-12">
+            <div class="mostSelling" style="background-image:url('/img/products/{{$v->image}}');background-position:center;">
+              <div class="blury text-center">
+                @if ($v->off)
+                  <span class="off">
+                    -{{$v->off}}%
+                  </span>
+                @endif
+                <h5> {{$v->name}} </h5>
+                <small> {{$v->details}} </small>
+                <hr>
+                <div class="row">
+                  <div class="col-12 fab-row">
+                    <span>
+                      @if ($v->off)
+                        <del> {{number_format($v->price)}} تومان </del>
+                        <br />
+                        {{number_format($v->price - (($v->price * $v->off) / 100))}} تومان
+                      @else
+                        {{number_format($v->price)}} تومان
+                      @endif
                     </span>
-                  @endif
-                  <h5> {{$v->name}} </h5>
-                  <small> {{$v->details}} </small>
-                  <a href="#" class="btn btn-custom {{$v->off ? 'btn-pred' : 'btn-green'}}" style="margin-top:20px;">
-                    @if ($v->off)
-                      {{number_format($v->price - (($v->price * $v->off) / 100))}}
-                    @else
-                      {{number_format($v->price)}}
-                    @endif
-                     تومان
-                  </a>
+                    <button class="btn fabutton btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
+                      <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
         @endforeach
       </div>
     </div>
@@ -176,5 +185,86 @@
 
 
 </div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content modal-custom">
+      <form id="addToCardForm">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="title">  </h5>
+        </div>
+
+        <div class="modal-body">
+          <img src="" id="image" width="100%" alt="">
+          <br />
+          <br />
+          <p id="price"> </p>
+          <p id="details"></p>
+          <input type="hidden" id="product_id" name="product_id">
+          <input type="hidden" id="token" name="_token" value="{{ csrf_token() }}">
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="quantity" class="form-label"> <i class="fas fa-pencil" aria-hidden="true"></i> تعداد </label>
+              <input type="number" onchange="updatePrice()" min="1" max="10" value="1" name="quantity" class="form-control" id="quantity" required>
+              <span class="text-danger" id="quantity-error"></span>
+            </div>
+
+            <div class="col-12" id="options">
+
+            </div>
+
+            <div class="col-12">
+              <label for="detailsInput" class="form-label"> <i class="fas fa-file-signature"></i> توضیحات (اختیاری) </label>
+              <textarea name="name" class="form-control" rows="4" id="detailsInput"></textarea>
+              <span class="text-danger" id="details-error"></span>
+            </div>
+          </div>
+          <br />
+          <p id="finalPrice" data-price="" class="text-warning text-end"> </p>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal"> <i class="fas fa-times" aria-hidden="true"></i> لغو </button>
+          <button type="submit" class="btn btn-success"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> افزودن به سبد خرید </button>
+        </div>
+    </form>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  function updatePrice() {
+    var finalPrice = $('#finalPrice').attr('data-price');
+    var quantity = $('#quantity').val();
+    finalPrice = +finalPrice * +quantity;
+    // Select
+    var e = document.getElementById("selectList");
+    if (e) {
+      var val = e.options[e.selectedIndex].value;
+      if (val != 0) {
+        finalPrice = +e.getAttribute('data-price') + +finalPrice;
+      }
+    }
+    // Radio
+    var radio = $('input[type=radio]:checked');
+    if (radio.length > 0 && radio.val() != 0) {
+      finalPrice = +radio.attr('data-price') + +finalPrice;
+    }
+    // Checkbox
+    var checkbox = $('input[type=checkbox]:checked');
+    if (checkbox.is(':checked')) {
+      finalPrice = +checkbox.attr('data-price') + +finalPrice;
+    }
+    $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(finalPrice) + ' تومان');
+  }
+
+  function sortProducts(e) {
+    let searchForm = $('#searchForm');
+    searchForm.submit();
+  }
+</script>
 
 @endsection
