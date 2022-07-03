@@ -16,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
     <!-- Styles -->
+    @notifyCss
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -27,6 +28,10 @@
     <span> درحال بارگذاری... </span>
   </div>
 </div>
+
+@include('notify::components.notify')
+@notifyJs
+
 <img src="{{asset('img/wave.png')}}" width="100%" style="transform: rotate(180deg);position:absolute;top: 0;z-index: -1;right: 0;" alt="">
 <div class="login-form">
 

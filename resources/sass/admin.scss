@@ -97,6 +97,10 @@ hr.v2 {
   display: none !important;
 }
 
+.notify {
+  z-index: 1030 !important;
+}
+
 .wrapper{
   display: flex;
   min-height: 100%;

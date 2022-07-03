@@ -76,6 +76,13 @@
                 </ul>
               </li>
 
+              <li class="{{Route::is('users') ? 'active' : ''}}">
+                <a href="{{route('users')}}">
+                  <i class="fas fa-users" aria-hidden="true"></i>
+                  <span class="link_name"> کاربران </span>
+                </a>
+              </li>
+
               <li class="{{Route::is('home') ? 'active' : ''}}">
                 <a href="#">
                   <i class="fas fa-cog" aria-hidden="true"></i>
