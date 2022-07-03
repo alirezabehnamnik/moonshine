@@ -15323,6 +15323,10 @@ a {
   text-decoration: none;
 }
 
+img {
+  display: inline !important;
+}
+
 a:hover {
   color: #df3e3e;
 }
