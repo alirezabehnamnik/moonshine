@@ -19,6 +19,8 @@ Auth::routes();
 
 // Index
 Route::get('/', [Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/profile', [Controllers\HomeController::class, 'profile'])->name('profile');
+Route::post('/profile/update', [Controllers\HomeController::class, 'updateProfile'])->name('update.profile');
 
 // Shop
 Route::group(['prefix' => 'shop'] , function() {

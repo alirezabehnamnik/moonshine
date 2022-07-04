@@ -146,10 +146,6 @@
                                   <span> سبد خرید شما خالی است! </span>
                                 @endif
                               </div>
-
-                              <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                  @csrf
-                              </form>
                           </div>
                         </li>
 
@@ -159,7 +155,7 @@
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="{{ route('logout') }}">
+                                <a class="dropdown-item" href="{{ route('profile') }}">
                                     <i class="far fa-eye" aria-hidden="true"></i> نمایش پروفایل
                                 </a>
                                 <a class="dropdown-item" href="{{ route('logout') }}"

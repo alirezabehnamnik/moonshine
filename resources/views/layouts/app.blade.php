@@ -72,7 +72,7 @@
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="{{ route('logout') }}">
+                                <a class="dropdown-item" href="{{ route('profile') }}">
                                     <i class="far fa-eye" aria-hidden="true"></i> نمایش پروفایل
                                 </a>
                                 <a class="dropdown-item" href="{{ route('logout') }}"
