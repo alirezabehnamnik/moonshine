@@ -60,7 +60,7 @@
             <span> {{$maxUsers}} </span>
           </div>
           <div class="link">
-            <a href="#">
+            <a href="{{route('users')}}">
               نمایش کاربران
             </a>
           </div>
