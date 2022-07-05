@@ -45,7 +45,10 @@
                     {{number_format($v->Product->price)}} تومان
                   @endif
                 </div>
-                <div class="col item"> {{$v->quantity}} </div>
+                <div class="col item">
+                  <input type="number" min="1" max="10" name="quantity" id="quantity" class="form-control" value="{{$v->quantity}}" onchange="updateQuantity(this,{{$v->id}})">
+                  <span id="q-error"></span>
+                </div>
                 <div class="col item">
                   @if ($v->options)
                     @foreach (json_decode($v->options) as $o)
@@ -55,7 +58,7 @@
                     -
                   @endif
                 </div>
-                <div class="col item"> {{$pp}} </div>
+                <div class="col item"> {{number_format($pp)}} تومان </div>
                 <div class="remove text-danger">
                   <a href="{{route('remove.cart', ['id' => $v->id])}}"> <i class="fas fa-times" aria-hidden="true"></i> </a>
                 </div>
@@ -105,4 +108,37 @@
     </div>
   </div>
 </div>
+
+<script type="text/javascript">
+  function updateQuantity(e,id) {
+    if (e.value < 1) {
+      $(e).next().html('تعداد نمی تواند کمتر از 1 باشد!');
+      $(e).next().addClass('text-danger');
+      return;
+    }
+    if (e.value > 10) {
+      $(e).next().html('تعداد نمی تواند بیشتر از 10 باشد!');
+      $(e).next().addClass('text-danger');
+      return;
+    }
+    $.ajax({
+      url: "cart/update",
+      type:"GET",
+      data:{
+        id:id,
+        qty:e.value,
+      },
+      success:function(res){
+        location.reload();
+      },
+      error: function(err) {
+        $('q-error').html('تعداد نمی تواند کمتر از 0 باشد!');
+        $('q-error').addClass('text-danger');
+        if (err.status == 401) {
+          window.location.replace("/login");
+        }
+       }
+     });
+  }
+</script>
 @endsection

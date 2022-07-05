@@ -18,12 +18,14 @@ $(document).ready(function() {
   $('.mask').fadeOut();
 
   $(window).on('scroll', function(){
-    if($(window).scrollTop() >= $('.products').offset().top){
-      $('.sidebar').addClass('sticky-top');
-    }
-    else
-    {
-      $('.sidebar').removeClass('sticky-top');
+    if ($('.products').length > 0) {
+      if($(window).scrollTop() >= $('.products').offset().top){
+        $('.sidebar').addClass('sticky-top');
+      }
+      else
+      {
+        $('.sidebar').removeClass('sticky-top');
+      }
     }
   });
 

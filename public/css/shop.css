@@ -16439,7 +16439,6 @@ hr.v2 {
   background: #323232;
   padding: 10px;
   border-radius: 10px;
-  top: 20px;
 }
 
 .main-title span {
@@ -16691,13 +16690,11 @@ input[type=range]:focus::-ms-fill-upper {
   padding: 10px 5px;
   margin: 10px 0px;
   position: relative;
+  display: flex;
+  align-items: center;
 }
 .main-box .prow:first-child {
   border-bottom: 0;
-}
-.main-box .item {
-  display: flex;
-  align-items: center;
 }
 .main-box .remove {
   position: absolute;

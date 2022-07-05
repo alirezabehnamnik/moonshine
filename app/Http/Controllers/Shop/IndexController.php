@@ -94,6 +94,13 @@ class IndexController extends Controller
       return redirect()->back();
     }
 
+    public function updateCart()
+    {
+      $data = Cart::find(request()->get('id'))->update(['quantity' => request()->get('qty')]);
+      notify()->success('تعداد با موقیت بروزرسانی شد.', 'موفقیت آمیز');
+      return response()->json(['success' => 'Done']);
+    }
+
     public function order()
     {
       $data = Cart::where('user_id', Auth::user()->id)->get();

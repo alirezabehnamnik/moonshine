@@ -44,7 +44,6 @@
     background: #323232;
     padding: 10px;
     border-radius: 10px;
-    top: 20px;
   }
 }
 
@@ -315,14 +314,11 @@ input[type=range]:focus::-ms-fill-upper {
     padding: 10px 5px;
     margin: 10px 0px;
     position: relative;
+    display: flex;
+    align-items: center;
   }
   .prow:first-child {
     border-bottom: 0;
-  }
-
-  .item {
-    display: flex;
-    align-items: center;
   }
 
   .remove {
