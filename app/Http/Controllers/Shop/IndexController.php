@@ -5,11 +5,14 @@ namespace App\Http\Controllers\Shop;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Option;
 use App\Models\Cart;
+use App\Models\Order;
 
 class IndexController extends Controller
 {
@@ -114,6 +117,99 @@ class IndexController extends Controller
         return redirect()->back();
       }
       $cart = Cart::where('user_id', Auth::user()->id)->get();
-      dd($request->all());
+      $order_id = Str::random(20);
+      $price = 0;
+      $products = array();
+      foreach ($cart as $v) {
+        if ($v->Product->off) {
+          $pp = ($v->Product->price - (($v->Product->price * $v->Product->off) / 100)) * $v->quantity;
+        } else {
+          $pp = $v->Product->price * $v->quantity;
+        }
+        if ($v->options) {
+          foreach (json_decode($v->options) as $f) {
+            $pp = $pp + $f->price;
+          }
+        }
+        $price = $price + $pp;
+        $pr = [
+          'id' => $v->product_id,
+          'qty' => $v->quantity,
+          'options' => $v->options,
+        ];
+        array_push($products,$pr);
+      }
+      if ($request->gateway == 'idpay') {
+        $response = Http::withHeaders([
+        'X-API-KEY' => '4f732b07-0dc1-40ca-b166-21fdea341e89',
+        ])->post('https://api.idpay.ir/v1.1/payment', [
+          'order_id' => $order_id,
+          'amount' => $price * 10,
+          'callback' => 'http://localhost:8000/shop/order/callback',
+        ]);
+        if ($response->successful()) {
+          $sql = Order::create([
+            'order_id' => $order_id,
+            'user_id' => Auth::user()->id,
+            'products' => $products,
+            'details' => $request->details,
+            'status' => 0,
+          ]);
+          return redirect($response->json('link'));
+        } elseif ($response->json('error_message')) {
+          notify()->error($response->json('error_message'),'خطا!');
+          return redirect()->back();
+        }
+      } elseif ($request->gateway == 'zarinpal') {
+        dd('Zarinpal');
+      }
+    }
+
+    public function callBack()
+    {
+      $req = request();
+      if ($req->get('status') != 100 || $req->get('status') != 200) {
+        switch ($req->get('status')) {
+          case 1:
+            $msg = 'پرداخت انجام نشده است!';
+            break;
+          case 2:
+            $msg = 'پرداخت ناموفق بوده است';
+            break;
+          case 3:
+            $msg = 'پرداخت ناموفق بوده است';
+            break;
+          case 4:
+            $msg = 'بلوکه شده';
+            break;
+          case 5:
+            $msg = 'برگشت به پرداخت کننده';
+            break;
+          case 6:
+            $msg = 'برگشت خورده سیستمی';
+            break;
+          case 7:
+            $msg = 'انصراف از پرداخت';
+            break;
+          case 8:
+            $msg = 'به درگاه پرداخت منتقل شد';
+            break;
+          case 10:
+            $msg = 'در انتظار تایید پرداخت';
+            break;
+          default:
+            $msg = 'خطایی رخ داده است. لطفا مجددا تلاش کنید.';
+          break;
+        }
+        $sql = Order::where('order_id', $req->get('order_id'))->delete();
+        notify()->error($msg, 'خطا!');
+        return redirect('shop/order');
+      }
+      $order = Order::where('order_id', $req->get('order_id'))->update([
+        'status' => 1,
+      ]);
+      $card = Card::where('user_id', Auth::user()->id)->delete();
+      notify()->success('پرداخت با موقیت انجام شد.', 'موقیت آمیز');
+      return reidrect('/shop');
     }
 }

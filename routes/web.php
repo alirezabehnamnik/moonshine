@@ -39,6 +39,7 @@ Route::group(['prefix' => 'shop'] , function() {
     Route::group(['prefix' => 'order', 'middleware' => 'auth'] , function(){
       Route::get('/', [Controllers\Shop\IndexController::class, 'order'])->name('order');
       Route::post('/save', [Controllers\Shop\IndexController::class, 'saveOrder'])->name('save.order');
+      Route::get('/callback', [Controllers\Shop\IndexController::class, 'callBack'])->name('callback');
     });
 });
 

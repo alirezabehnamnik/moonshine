@@ -12,7 +12,7 @@ class Order extends Model
     protected $table = 'orders';
 
     protected $fillable = [
-        'user_id', 'products', 'details', 'status'
+        'order_id', 'user_id', 'products', 'details', 'status'
     ];
 
     protected $casts = [
