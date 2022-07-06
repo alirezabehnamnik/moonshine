@@ -15918,11 +15918,16 @@ p.text {
   background: #323232;
   padding: 15px;
   border-radius: 10px;
-  left: 50%;
-  top: 50%;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 360px;
+  margin-bottom: 20px;
+}
+.login-form table {
+  color: #9f9f9f;
+}
+
+.login-navbar {
+  background: #323232;
+  padding: 15px;
+  border-radius: 10px;
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
@@ -15939,4 +15944,22 @@ p.text {
 
 .nav-link:focus, .nav-link:hover {
   color: #ff3b3b;
+}
+
+.main-box {
+  background: #323232;
+  border-radius: 5px;
+  color: #FFF;
+  padding: 10px;
+}
+.main-box .prow {
+  border-top: 1px solid rgba(102, 102, 102, 0.3);
+  padding: 10px 5px;
+  margin: 10px 0px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.main-box .prow:first-child {
+  border-bottom: 0;
 }

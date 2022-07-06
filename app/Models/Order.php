@@ -12,10 +12,20 @@ class Order extends Model
     protected $table = 'orders';
 
     protected $fillable = [
-        'order_id', 'user_id', 'products', 'details', 'status'
+        'order_id', 'user_id', 'products', 'price', 'details', 'status'
     ];
 
     protected $casts = [
         'products' => 'array',
     ];
+
+    public function Product($id)
+    {
+      return Product::find($id);
+    }
+
+    public function Option($id)
+    {
+      return Option::find($id);
+    }
 }

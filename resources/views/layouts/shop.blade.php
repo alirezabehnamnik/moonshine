@@ -158,6 +158,9 @@
                                 <a class="dropdown-item" href="{{ route('profile') }}">
                                     <i class="far fa-eye" aria-hidden="true"></i> نمایش پروفایل
                                 </a>
+                                <a class="dropdown-item" href="{{ route('show.orders') }}">
+                                    <i class="fas fa-list-ul" aria-hidden="true"></i> سفارشات
+                                </a>
                                 <a class="dropdown-item" href="{{ route('logout') }}"
                                    onclick="event.preventDefault();
                                                  document.getElementById('logout-form').submit();">

@@ -136,6 +136,8 @@ class IndexController extends Controller
           'id' => $v->product_id,
           'qty' => $v->quantity,
           'options' => $v->options,
+          'price' => $v->Product->price,
+          'off' => $v->Product->off,
         ];
         array_push($products,$pr);
       }
@@ -152,6 +154,7 @@ class IndexController extends Controller
             'order_id' => $order_id,
             'user_id' => Auth::user()->id,
             'products' => $products,
+            'price' => $price,
             'details' => $request->details,
             'status' => 0,
           ]);
@@ -212,4 +215,17 @@ class IndexController extends Controller
       notify()->success('پرداخت با موقیت انجام شد.', 'موقیت آمیز');
       return reidrect('/shop');
     }
+
+    public function showOrders()
+    {
+      $data = Order::where('user_id', Auth::user()->id)->whereIn('status', [1,2,3])->paginate(20);
+      return view('shop.orders.index', ['data' => $data]);
+    }
+
+    public function showOrder($id)
+    {
+      $data = Order::findOrFail($id);
+      return view('shop.orders.single', ['data' => $data]);
+    }
+
 }

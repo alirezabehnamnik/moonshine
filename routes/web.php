@@ -26,6 +26,8 @@ Route::post('/profile/update', [Controllers\HomeController::class, 'updateProfil
 Route::group(['prefix' => 'shop'] , function() {
     Route::get('/', [Controllers\Shop\IndexController::class, 'index'])->name('shop');
     Route::get('/product_details/{id}', [Controllers\Shop\IndexController::class, 'productDetails']);
+    Route::get('/orders', [Controllers\Shop\IndexController::class, 'showOrders'])->name('show.orders')->middleware('auth');
+    Route::get('/orders/{id}', [Controllers\Shop\IndexController::class, 'showOrder'])->name('show.order')->middleware('auth');
     // Route::get('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
 
     // Cart

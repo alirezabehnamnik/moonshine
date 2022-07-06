@@ -19,7 +19,8 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
             $table->longtext('products'); // [{"id" => 1, "options" => [1,2], "price" => 20000}, {"id" => 4, "options" => [], "price" => 10000}]
-            $table->string('details')->nullable();
+            $table->integer('price');
+            $table->longtext('details')->nullable();
             $table->integer('status'); // 0 Waiting 1 Pending , 2 Done , 3 Canceled , 4 Error (Not Payed)
             $table->timestamps();
         });
