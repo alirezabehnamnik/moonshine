@@ -15415,3 +15415,16 @@ hr.v2 {
   padding: 20px 10px;
   font-size: 22px;
 }
+
+.prow {
+  border-top: 1px solid rgba(102, 102, 102, 0.3);
+  padding: 10px 5px;
+  margin: 10px 0px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.prow:first-child {
+  border-bottom: 0;
+}

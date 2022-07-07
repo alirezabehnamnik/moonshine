@@ -48,21 +48,28 @@
                 </a>
               </li>
 
-              <li>
+              <li class="{{Route::is('home') ? 'active' : ''}}">
                 <a href="{{route('home')}}">
                   <i class="fas fa-desktop" aria-hidden="true"></i>
                   <span class="link_name"> صفحه اصلی </span>
                 </a>
               </li>
 
-              <li>
+              <li class="{{Route::is('shop') ? 'active' : ''}}">
                 <a href="{{route('shop')}}">
                   <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                   <span class="link_name"> فروشگاه </span>
                 </a>
               </li>
 
-              <li class="{{Route::is('products') ? 'active' : ''}}">
+              <li class="{{Route::is('orders') ? 'active' : ''}}">
+                <a href="{{route('orders')}}">
+                  <i class="fas fa-receipt" aria-hidden="true"></i>
+                  <span class="link_name"> سفارشات </span>
+                </a>
+              </li>
+
+              <li class="{{Route::is('products*') ? 'active' : ''}}">
                 <div class="icon-link">
                   <a href="{{route('products')}}">
                     <i class="fas fa-list" aria-hidden="true"></i>
@@ -83,12 +90,6 @@
                 </a>
               </li>
 
-              <li class="{{Route::is('home') ? 'active' : ''}}">
-                <a href="#">
-                  <i class="fas fa-cog" aria-hidden="true"></i>
-                  <span class="link_name"> تنظیمات </span>
-                </a>
-              </li>
             </ul>
           </div>
           <section class="home-section">
@@ -107,6 +108,14 @@
         </div>
 
     </div>
-
+<script type="text/javascript">
+function copyToClipboard(element) {
+  var $temp = $("<input>");
+  $("body").append($temp);
+  $temp.val($(element).html()).select();
+  document.execCommand("copy");
+  $temp.remove();
+}
+</script>
 </body>
 </html>

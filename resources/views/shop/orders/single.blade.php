@@ -16,16 +16,7 @@
         <div style="display: flex;justify-content: space-between;">
           <span> <i class="fas fa-hashtag" aria-hidden="true"></i> شناسه پرداخت: {{$data->order_id}} </span>
           <span> <i class="fas fa-coins" aria-hidden="true"></i> مبلغ پرداخت شده: {{number_format($data->price)}} تومان </span>
-          <span>
-                  <i class="fas fa-circle-dot" aria-hidden="true"></i> وضعیت:
-                  @if ($data->status == 1)
-                    <span class="text-warning"> درحال بررسی </span>
-                  @elseif ($data->status == 2)
-                    <span class="text-success"> انجام شده </span>
-                  @elseif ($data->status == 3)
-                    <span class="text-danger"> لغو شده </span>
-                  @endif
-          </span>
+          <span> <td> {!! $data->Status($data->status) !!} </td> </span>
         </div>
         <hr class="v2">
         <span> <i class="fas fa-comment" aria-hidden="true"></i> توضیحات: @if ($data->details) <p> {{$data->details}} </p> @else - @endif </span>

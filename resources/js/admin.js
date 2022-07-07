@@ -5,7 +5,7 @@ require('../../node_modules/bootstrap/dist/js/bootstrap');
 require('../../node_modules/owl.carousel/dist/owl.carousel.min');
 
 $(document).ready(function() {
-
+  
   $('.mask').fadeOut();
 
   $('[data-bs-toggle=tooltip]').tooltip();
@@ -19,7 +19,6 @@ $(document).ready(function() {
   }
   let sidebar = document.querySelector(".sidebar");
   let sidebarBtn = document.querySelector(".bx-menu");
-  console.log(sidebarBtn);
   /* sidebarBtn.addEventListener("click", () => {
     sidebar.classList.toggle("close");
   }); */

@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('price');
             $table->longtext('details')->nullable();
             $table->integer('status'); // 0 Waiting 1 Pending , 2 Done , 3 Canceled , 4 Error (Not Payed)
+            $table->softDeletes();
             $table->timestamps();
         });
     }

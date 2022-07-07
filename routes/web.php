@@ -85,12 +85,19 @@ Route::group(['prefix' => 'admin'] , function(){
     Route::get('delete/{id}', [Controllers\Admin\ProductsController::class, 'odelete'])->name('delete.option');
   });
 
-  // Options
+  // Users
   Route::group(['prefix' => 'users', 'middleware' => 'admin'] , function(){
     Route::get('/', [Controllers\Admin\UsersController::class, 'index'])->name('users');
     Route::get('edit/{id}', [Controllers\Admin\UsersController::class, 'edit'])->name('edit.user');
     Route::post('edit/{id}/save', [Controllers\Admin\UsersController::class, 'saveEdit'])->name('save.edit.user');
     Route::get('ban-uban/{id}', [Controllers\Admin\UsersController::class, 'banUnban'])->name('banUnban.user');
+  });
+
+  // Orders
+  Route::group(['prefix' => 'orders', 'middleware' => 'admin'] , function(){
+    Route::get('/', [Controllers\Admin\OrdersController::class, 'index'])->name('orders');
+    Route::get('/d/{id}', [Controllers\Admin\OrdersController::class, 'show'])->name('admin.show.order');
+    Route::get('/r/{id}-{status}', [Controllers\Admin\OrdersController::class, 'orderResponse'])->name('admin.order.response');
   });
 
 });

@@ -22,7 +22,7 @@
             <span> {{$maxOrders}} </span>
           </div>
           <div class="link">
-            <a href="#">
+            <a href="{{route('orders')}}">
               نمایش سفارشات
             </a>
           </div>
