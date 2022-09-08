@@ -125,7 +125,7 @@ $(document).ready(function() {
         $('#details').html(d.data.details);
         $('#product_id').val(d.data.id);
         let fprice = 0;
-        if (d.data.off) {
+        if (d.data.off == 1) {
           fprice = d.data.price - ((d.data.price * d.data.off) / 100);
           $('#price').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت: <del> ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(d.data.price) + ' تومان </del> <span style="margin-right:10px;">' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(fprice) + ' تومان </span>');
         } else {

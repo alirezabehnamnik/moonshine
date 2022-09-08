@@ -83,8 +83,8 @@
             <!-- Price range -->
             <p> <i class="fas fa-dollar" aria-hidden="true"></i> قیمت: </p>
             <div class="range-slider">
-              <input id="pr1" name="pr1" value="{{request()->get('pr1') ? request()->get('pr1') : '100000'}}" min="100000" max="500000" step="10000" type="range">
-              <input id="pr2" name="pr2" value="{{request()->get('pr2') ? request()->get('pr2') : '500000'}}" min="100000" max="500000" step="10000" type="range">
+              <input id="pr1" name="pr1" value="{{request()->get('pr1') ? request()->get('pr1') : '0'}}" min="0" max="500000" step="10000" type="range">
+              <input id="pr2" name="pr2" value="{{request()->get('pr2') ? request()->get('pr2') : '500000'}}" min="0" max="500000" step="10000" type="range">
               <span class="rangeValues"></span>
             </div>
 
@@ -135,7 +135,7 @@
             <div class="col-3">
               <div class="mostSelling" style="background-image:url('/img/products/{{$v->image}}');background-position:center;">
                 <div class="blury text-center">
-                  @if ($v->off)
+                  @if ($v->off == 1)
                     <span class="off">
                       -{{$v->off}}%
                     </span>

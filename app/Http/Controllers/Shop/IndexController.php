@@ -53,7 +53,11 @@ class IndexController extends Controller
     public function productDetails($id)
     {
       $product = Product::findOrFail($id);
-      $options = Option::whereIn('id', $product->options)->get();
+      if (!is_null($product->options)) {
+        $options = Option::whereIn('id', $product->options)->get();
+      } else {
+        $options = array();
+      }
       $data = array([
         'data' => $product,
         'options' => $options,
