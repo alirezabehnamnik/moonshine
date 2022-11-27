@@ -4,9 +4,10 @@
   </div>
   <hr class="v2">
   <ul class="menu-item">
-    <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" title="خانه"> <li class="mitem"> <i class="fas fa-home" aria-hidden="true"></i> </li> </a>
-    <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" title="فروشگاه"> <li class="mitem"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </li> </a>
-    <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" title="آموزش"> <li class="mitem"> <i class="fas fa-newspaper" aria-hidden="true"></i> </li> </a>
+    <a href="{{route('home')}}" data-bs-toggle="tooltip" data-bs-placement="right" title="خانه"> <li class="mitem"> <i class="fas fa-home" aria-hidden="true"></i> </li> </a>
+    <a href="{{route('shop')}}" data-bs-toggle="tooltip" data-bs-placement="right" title="فروشگاه"> <li class="mitem"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> </li> </a>
+    <a href="https://discord.gg/TwrkV7G" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" title="فروشگاه"> <li class="mitem"> <i class="fab fa-discord" aria-hidden="true"></i> </li> </a>
+    <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" title="قوانین"> <li class="mitem"> <i class="fas fa-book" aria-hidden="true"></i> </li> </a>
   </ul>
   <div class="user-panel">
     @guest
