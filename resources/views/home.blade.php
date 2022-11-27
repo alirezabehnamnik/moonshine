@@ -16,7 +16,7 @@
 <div class="main">
   <!-- Boxes  -->
   <div class="container">
-    <div class="row">
+    <div class="row justify-content-center">
       <div class="col-md-3">
         <div class="box">
           <div class="icon">
@@ -27,44 +27,10 @@
             <span> فروشگاه </span>
           </div>
           <hr class="v2">
-          <span> تست تست تست تست تست تست تست تست تست تست </span>
+          <span> خرید محصولات درون بازی مونشاین رولپلی </span>
 
           <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="box">
-          <div class="icon">
-            <i class="fas fa-comment-alt" aria-hidden="true"></i>
-          </div>
-          <br>
-          <div class="title">
-            <span> انجمن </span>
-          </div>
-          <hr class="v2">
-          <span> تست تست تست تست تست تست تست تست تست تست </span>
-
-          <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="box">
-          <div class="icon">
-            <i class="fas fa-server" aria-hidden="true"></i>
-          </div>
-          <br>
-          <div class="title">
-            <span> سرور </span>
-          </div>
-          <hr class="v2">
-          <span> تست تست تست تست تست تست تست تست تست تست </span>
-
-          <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
+            <a href="https://moonshinerp.ir/shop" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
           </div>
         </div>
       </div>
@@ -78,10 +44,27 @@
             <span> دیسکورد </span>
           </div>
           <hr class="v2">
-          <span> تست تست تست تست تست تست تست تست تست تست </span>
+          <span> برای ارتباط با تیم پشتیبانی و اطلاع از خبرهای جدید </span>
 
           <div class="button">
-            <a href="#" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
+            <a href="https://discord.gg/TwrkV7G" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="box">
+          <div class="icon">
+            <i class="fas fa-money-bill-1-wave" aria-hidden="true"></i>
+          </div>
+          <br>
+          <div class="title">
+            <span> حمایت مالی </span>
+          </div>
+          <hr class="v2">
+          <span> همه حمایت ها برای ارتقا کیفیت سرور استفاده میشود </span>
+
+          <div class="button">
+            <a href="https://idpay.ir/moonshineroleplay" class="btn btn-custom btn-pred"> <span class="btn-icon"> <i class="fas fa-eye" aria-hidden="true"></i> </span> مشاهده </a>
           </div>
         </div>
       </div>
@@ -169,15 +152,16 @@
       </div>
       <div class="col-md-8" style="padding: 35px;">
         <h2 class="text-right" style="color: #ff3b3b;"> درباره ما </h2>
-        <p class="text">سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران سرور مونشاین رول پلی اولین سرور بازی Red Dead Redepmtion 2 آنلاین در ایران
+        <p class="text">
+          مونشاین رولپلی (Moonshine Roleplay) اولین سرور ایرانی (RedM) از سال 1400 شروع به کار کرده است و سعی بر فراهم کردن محیطی سرگرم کننده برای تمامی فارسی زبانان دنیا داشته و همچنین دارای آپدیت و ایونت های هفتگی و قرعه کشی ماهانه است
         </p>
         <hr class="v2">
         <h2 class="text-right" style="color: #ff3b3b;"> RedM چیست؟ </h2>
-        <p class="text">توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام توضیحات رد ام
-          توضیحات رد ام توضیحات رد ام توضیحات رد ام
+        <p class="text">
+          رد-ام یک برنامه که توسط تیم CFX طراحی شده است که به شما این امکان را میدهد که در سرور های آنلان بازی Red Dead Redemption 2 نقش آفرینی کنید
         </p>
         <br>
-        <a href="#" class="dl-btn"> <img src="{{asset('img/redm.ico')}}" width="64px" alt="">  دانلود نرم افزار RedM </a>
+        <a href="https://redm.gg/" class="dl-btn"> <img src="{{asset('img/redm.ico')}}" width="64px" alt="">  دانلود نرم افزار RedM </a>
       </div>
     </div>
   </div>
