@@ -51,10 +51,10 @@
                         <a class="nav-link {{Route::is('shop') ? 'active' : ''}}" href="{{route('shop')}}"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> فروشگاه </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{route('home')}}"> <i class="fas fa-download" aria-hidden="true"></i> دانلود ها </a>
+                        <a class="nav-link" href="https://discord.gg/TwrkV7G" target="_blank"> <i class="fab fa-discord" aria-hidden="true"></i> دیسکورد </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{route('home')}}"> <i class="fas fa-newspaper" aria-hidden="true"></i> آموزش  </a>
+                        <a class="nav-link" href="#"> <i class="fas fa-book" aria-hidden="true"></i> قوانین </a>
                     </li>
                   </ul>
 
