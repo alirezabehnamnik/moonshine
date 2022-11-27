@@ -59,6 +59,11 @@
     margin: auto;
     left: 0;
     right: 0;
+    text-align: center;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
   & .title {
