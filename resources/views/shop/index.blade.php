@@ -132,7 +132,7 @@
         <br>
         <div class="row">
           @foreach ($products as $v)
-            <div class="col-3">
+            <div class="col-md-4 col-sm-6">
               <div class="mostSelling" style="background-image:url('/img/products/{{$v->image}}');background-position:center;">
                 <div class="blury text-center">
                   @if ($v->off == 1)
