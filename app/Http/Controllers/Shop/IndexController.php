@@ -76,8 +76,15 @@ class IndexController extends Controller
         if ($request->options) {
           $options = $request->options;
           for ($i=0; $i < count($options) ; $i++) {
-            $data = Option::find($options[$i]['id']);
-            $options[$i]['price'] = $data->price;
+            if ($options[$i]) {
+              $data = Option::find($options[$i]['id']);
+              $price = 0;
+              foreach (explode(',',$options[$i]['value']) as $val) {
+                $key = array_search($val,$data->value);
+                $price += $data->price[$key];
+              }
+              $options[$i]['price'] = $price;
+            }
           }
           $options = json_encode($options);
         } else {

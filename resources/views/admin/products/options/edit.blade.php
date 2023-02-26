@@ -36,7 +36,7 @@
 
         <div class="mb-3">
           <label for="price" class="form-label"> <i class="fas fa-dollar"></i> قیمت (تومان) </label>
-          <input type="number" value="{{$data->price}}" name="price" class="form-control" id="price" required>
+          <input type="text" value="{{implode(',', $data->price)}}" name="price" class="form-control" id="price" required>
         </div>
 
         <hr class="v2">

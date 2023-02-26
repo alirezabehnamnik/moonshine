@@ -182,6 +182,7 @@ class ProductsController extends Controller
     public function osave(Request $request)
     {
       $request['value'] = explode(',', $request['value']);
+      $request['price'] = explode(',', $request['price']);
 
       if (!$request['required']) {
         $request['required'] = 0;
@@ -217,7 +218,7 @@ class ProductsController extends Controller
       }
 
       $request['value'] = explode(',', $request['value']);
-
+      $request['price'] = explode(',', $request['price']);
       $sql = Option::find($id)->update($request->all());
       if ($sql) {
         notify()->success('خصوصیات با موفقیت ویرایش شد.', 'موفقیت آمیز');

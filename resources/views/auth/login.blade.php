@@ -121,7 +121,7 @@
             <div class="row mb-3">
                 <div class="input-wrapper">
                   <input id="steam_id" class="@error('steam_id') is-invalid @enderror" type="text" placeholder=" " name="steam_id" value="{{ old('steam_id') }}" required autocomplete="steam_id">
-                  <label for="steam_id"> <i class="fab fa-steam" aria-hidden="true"></i> آی دی استیم </label>
+                  <label for="steam_id"> <i class="fab fa-steam" aria-hidden="true"></i> استیم آی دی </label>
                   <br>
                   <br>
                   <small> راهنما </small>

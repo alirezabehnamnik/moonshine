@@ -20,6 +20,7 @@ class Option extends Model
 
     protected $casts = [
       'value' => 'array',
+      'price' => 'array',
     ];
 
     public function Product()
