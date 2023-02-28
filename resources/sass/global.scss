@@ -126,8 +126,22 @@ hr.v2 {
 }
 
 .navbar-custom .nav-link.active {
-    color: rgb(255 59 59) !important;
+    border-bottom: 2px solid #ff3b3b;
+    color: #fff !important;
     border-radius: 0px;
+    &:after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #ff3c3a;
+      border-radius: 100%;
+      display: inline-block;
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      margin: auto;
+    }
 }
 
 .nav-item {

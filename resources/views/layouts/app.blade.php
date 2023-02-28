@@ -54,7 +54,11 @@
                         <a class="nav-link" href="https://discord.gg/TwrkV7G" target="_blank"> <i class="fab fa-discord" aria-hidden="true"></i> دیسکورد </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"> <i class="fas fa-book" aria-hidden="true"></i> قوانین </a>
+                        <a class="nav-link" href="discord://discord.com/channels/748174182369460367/928412505540280351/928633103809912863"> <i class="fas fa-book" aria-hidden="true"></i> قوانین </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="discord://discord.com/users/554286075972026369"> <i class="fas fa-headset"
+                          aria-hidden="true"></i> پشتیبانی </a>
                     </li>
                   </ul>
 

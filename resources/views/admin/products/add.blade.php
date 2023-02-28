@@ -39,7 +39,7 @@
         @foreach ($options as $o)
           <div class="mb-3 form-check form-check-inline">
             <input type="checkbox" name="options[]" value="{{$o->id}}" class="form-check-input" id="options{{$o->id}}">
-            <label class="form-check-label" for="options{{$o->id}}"> {{$o->name}} - {{$o->value}} ({{$o->price}}) </label>
+            <label class="form-check-label" for="options{{$o->id}}"> <b>{{$o->name}}:</b> {{implode(",",$o->value)}} </label>
           </div>
         @endforeach
 

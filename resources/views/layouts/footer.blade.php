@@ -20,7 +20,7 @@
           <span> دسترسی سریع </span>
         </div>
         <ul class="footer-list">
-          <li> <a href="http://moonshinerp.parsaspace.com/data.rar"> <i class="fas fa-download"></i> دیتا بازی </a> </li>
+          {{-- <li> <a href="http://moonshinerp.parsaspace.com/data.rar"> <i class="fas fa-download"></i> دیتا بازی </a> </li> --}}
           <li> <a href="http://cfx.re/join/7edloe"> <i class="far fa-rectangle-list"></i> اطلاعات سرور </a> </li>
           <li> <a href="#"> <i class="fas fa-book" aria-hidden="true"></i> قوانین </a> </li>
           <li> <a href="https://www.youtube.com/channel/UCtsfeXvKN1IPKu3B4-fklXg"> <i class="fas fa-graduation-cap"></i> آموزش </a> </li>
@@ -33,7 +33,7 @@
         <ul class="footer-list">
           <li> <a href="https://store.steampowered.com/"> <i class="fab fa-steam" aria-hidden="true"></i> استیم </a> </li>
           <li> <a href="https://www.rockstargames.com/"> <i class="fas fa-star" aria-hidden="true"></i> راک استار </a> </li>
-          <li> <a href="https://discord.com/"> <i class="fab fa-discord" aria-hidden="true"></i> دیسکورد </a> </li>
+          <li> <a href="https://discord.gg/TwrkV7G"> <i class="fab fa-discord" aria-hidden="true"></i> دیسکورد </a> </li>
           <li> <a href="https://steamid.pro/"> <i class="fab fa-steam" aria-hidden="true"></i> استیم آیدی </a> </li>
         </ul>
       </div>

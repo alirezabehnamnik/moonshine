@@ -5,9 +5,12 @@
 <div class="container" style="margin-top: 50px;">
   <div class="row">
     <div id="slider" class="owl-carousel owl-theme">
-      <div class="item"> <img src="{{asset('img/s1.jpg')}}"> </div>
-      <div class="item"> <img src="{{asset('img/s2.jpg')}}"> </div>
-      <div class="item"> <img src="{{asset('img/s3.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/1.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/2.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/3.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/5.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/6.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/7.jpg')}}"> </div>
     </div>
   </div>
 </div>
@@ -133,16 +136,17 @@
   <!-- About us -->
   <div class="container-fluid pt-4" style="background: #222;">
     <div class="row">
-      <div class="col-md-4 text-center">
-        <img src="{{asset('img/aboutus.png')}}" width="400px" alt="">
+      <div class="col-md-5 text-end">
+        <img src="{{asset('img/aboutus.png')}}" width="600px" alt="">
       </div>
-      <div class="col-md-8" style="padding: 35px;">
+      <div class="col-md-7" style="padding: 35px;">
         <h2 class="text-right" style="color: #ff3b3b;"> درباره ما </h2>
         <p class="text">
-          مونشاین رولپلی (Moonshine Roleplay) اولین سرور ایرانی (RedM) از سال 1400 شروع به کار کرده است و سعی بر فراهم کردن محیطی سرگرم کننده برای تمامی فارسی زبانان دنیا داشته و همچنین دارای آپدیت و ایونت های هفتگی و قرعه کشی ماهانه است
+          مونشاین رولپلی (Moonshine Roleplay)
+          اولین سرور ایرانی رد-ام از سال 1399 شروع به کار کرده است و سعی بر فراهم کردن فضایی سرگرم کننده برای تمامی فارسی زبانان دنیا داشته و همچنین دارای آپدیت و ایونت های هفتگی و قرعه کشی ماهانه می باشد.
         </p>
         <hr class="v2">
-        <h2 class="text-right" style="color: #ff3b3b;"> RedM چیست؟ </h2>
+        <h2 class="text-start" style="color: #ff3b3b;"> RedM چیست؟ </h2>
         <p class="text">
           رد-ام یک برنامه که توسط تیم CFX طراحی شده است که به شما این امکان را میدهد که در سرور های آنلان بازی Red Dead Redemption 2 نقش آفرینی کنید
         </p>

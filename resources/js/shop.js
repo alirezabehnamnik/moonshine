@@ -292,7 +292,4 @@ $(document).ready(function() {
 
   });
 
-
-
-
 });

@@ -41,8 +41,8 @@
       <nav class="navbar navbar-expand-md navbar-dark shadow-sm navbar-custom">
           <div class="container-fluid">
               <a class="navbar-brand" href="{{ url('/') }}">
-                  <img src="{{asset('img/logo.png')}}" width="64px" alt="">
-                  {{ config('app.name', 'Laravel') }}
+                  <img src="{{asset('img/header.png')}}" width="196px" alt="">
+                  {{-- {{ config('app.name', 'Laravel') }} --}}
               </a>
               <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                   <span class="navbar-toggler-icon"></span>
@@ -61,7 +61,10 @@
                         <a class="nav-link" href="https://discord.gg/TwrkV7G" target="_blank"> <i class="fab fa-discord" aria-hidden="true"></i> دیسکورد </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"> <i class="fas fa-book" aria-hidden="true"></i> قوانین </a>
+                        <a class="nav-link" href="discord://discord.com/channels/748174182369460367/928412505540280351/928633103809912863"> <i class="fas fa-book" aria-hidden="true"></i> قوانین </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="discord://discord.com/users/554286075972026369"> <i class="fas fa-headset" aria-hidden="true"></i> پشتیبانی </a>
                     </li>
                   </ul>
 

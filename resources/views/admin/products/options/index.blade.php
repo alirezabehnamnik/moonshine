@@ -10,7 +10,7 @@
   <div class="col-12">
     <div class="row">
       <div class="col-12">
-        <a href="{{route('add.option')}}" class="btn btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> افزودن دسته بندی </a>
+        <a href="{{route('add.option')}}" class="btn btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> افزودن خصوصیات </a>
       </div>
     </div>
     <br>
