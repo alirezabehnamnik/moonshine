@@ -32,6 +32,26 @@ class Product extends Model
     public function Option($id)
     {
       $q = Option::find($id);
-      return $data = $q->name . "-" . $q->value . " (". $q->price .")";
+      if ($q) {
+        $array = [
+          'has_data' => 1,
+          'name' => $q->name,
+          'data' => array()
+        ];
+        foreach ($q->value as $k => $v) {
+          $arr = array(
+            'value' => $v,
+            'price' => $q->price[$k]
+          );
+          array_push($array["data"],$arr);
+        }
+      } else {
+        $array = [
+          'has_data' => 0,
+          'name' => '-',
+          'data' => '-'
+        ];
+      }
+      return $data = $array;
     }
 }

@@ -46,7 +46,7 @@
                       @endif
                 </td>
                 <td> {{implode(',', $v->value)}} </td>
-                <td> {{$v->price}} </td>
+                <td> {{implode(',', $v->price)}} </td>
                 <td>
                      <a class="btn btn-primary" href="{{route('edit.option', ['id' => $v->id])}}"> <i class="fas fa-edit" aria-hidden="true"></i> ویرایش </a>
                      <a class="btn btn-danger" href="{{route('delete.option', ['id' => $v->id])}}"> <i class="fas fa-trash" aria-hidden="true"></i> حذف </a>

@@ -44,7 +44,17 @@
                 <td>
                      @if ($v->options)
                        @foreach ($v->options as $d)
-                        {{$v->Option($d)}}@if (!$loop->last),@endif
+                        @if ($v->Option($d)['has_data'] == 1)
+
+                          {{$v->Option($d)['name']}}:
+                          @foreach ($v->Option($d)['data'] as $op)
+                            {{$op['value']}} ({{$op['price']}})
+                          @endforeach
+                          @if (!$loop->last)</br>@endif
+                        @else
+                          -
+                        @endif
+
                        @endforeach
                      @else
                       -
