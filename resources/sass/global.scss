@@ -23,6 +23,14 @@
     format("truetype");
 }
 
+@font-face{
+    font-family:'Monoton';
+    src:url("../fonts/monoton/Monoton-Regular.eot?#")
+    format("eot"),url("../fonts/monoton/Monoton-Regular.woff")
+    format("woff"),url("../fonts/monoton/Monoton-Regular.ttf")
+    format("truetype");
+}
+
 body {
     font-family: "ISans" !important;
     background: $bg-color;
@@ -426,4 +434,9 @@ hr.v2 {
 
 .notify {
   z-index: 1030 !important;
+}
+
+
+.navbar-brand {
+  font-family: 'monoton' !important;
 }

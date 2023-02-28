@@ -15312,6 +15312,10 @@ readers do not read off random characters that represent icons */
   font-family: "ISans";
   src: url(/fonts/IRANSansWeb.eot?542a2670ce3b1f5c3dfbd2ae6ff63c08?) format("eot"), url(/fonts/IRANSansWeb.woff?fdefbe4133a5b4783028f864fe5a9856) format("woff"), url(/fonts/IRANSansWeb.ttf?31a33757c8f557a531353ea9c7caf42b) format("truetype");
 }
+@font-face {
+  font-family: "Monoton";
+  src: url(/fonts/Monoton-Regular.eot?e8feb0d7041c13e08b2b7d4b83e586dd?) format("eot"), url(/fonts/Monoton-Regular.woff?6e5782b679e09cf20ac2d5148178898d) format("woff"), url(/fonts/Monoton-Regular.ttf?926ad1b45a303c4e16fa81880611bf92) format("truetype");
+}
 body {
   font-family: "ISans" !important;
   background: #1a1a1d;
@@ -15716,6 +15720,10 @@ hr.v2 {
 
 .notify {
   z-index: 1030 !important;
+}
+
+.navbar-brand {
+  font-family: "monoton" !important;
 }
 
 .sidebar {
