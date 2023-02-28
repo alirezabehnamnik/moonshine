@@ -280,13 +280,13 @@ $(document).ready(function() {
       },
       success:function(res){
         console.log('res',res);
-        // location.reload();
+        location.reload();
       },
       error: function(err) {
         console.log('err',err);
-        // if (err.status == 401) {
-        //   window.location.replace("/login");
-        // }
+        if (err.status == 401) {
+          window.location.replace("/login");
+        }
        }
      });
 
