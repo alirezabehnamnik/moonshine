@@ -148,7 +148,7 @@
         <hr class="v2">
         <h2 class="text-start" style="color: #ff3b3b;"> RedM چیست؟ </h2>
         <p class="text">
-          رد-ام یک برنامه که توسط تیم CFX طراحی شده است که به شما این امکان را میدهد که در سرور های آنلان بازی Red Dead Redemption 2 نقش آفرینی کنید
+          رد-ام یک برنامه که توسط تیم CFX طراحی شده است که به شما این امکان را میدهد که در سرور های آنلاین بازی Red Dead Redemption 2 نقش آفرینی کنید
         </p>
         <br>
         <a href="https://redm.gg/" class="dl-btn"> <img src="{{asset('img/redm.ico')}}" width="64px" alt="">  دانلود نرم افزار RedM </a>

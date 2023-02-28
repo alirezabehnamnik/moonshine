@@ -8,6 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title> فروشگاه {{ config('app.name', 'Laravel') }}</title>
+    <link rel="icon" type="image/x-icon" href="{{asset('img/favicon.png')}}">
 
     <!-- Scripts -->
     <script src="{{ asset('js/shop.js') }}" defer></script>
