@@ -1,6 +1,6 @@
 <div class="sidebar">
   <div class="logo">
-    <img src="{{asset('img/logo64.png')}}" width="54px" alt="">
+    <img src="{{asset('img/slogo.png')}}" width="48px" alt="">
   </div>
   <hr class="v2">
   <ul class="menu-item">

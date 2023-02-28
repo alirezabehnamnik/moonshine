@@ -77,25 +77,11 @@
   <!-- Spacer -->
   <div class="container-fluid spacer text-center mt-3 mb-5">
     <div class="blackout"></div>
-    <div class="row">
-      <div class="col-md-4 info-box">
-        <h3> کاربران آنلاین </h3>
-        <h4> 1000 </h4>
-      </div>
-      <div class="col-md-4 info-box">
-        <h3> کاربران ثبت نام شده </h3>
-        <h4> 1000 </h4>
-      </div>
-      <div class="col-md-4 info-box">
-        <h3> کاربران دیسکورد </h3>
-        <h4> 1000 </h4>
-      </div>
-    </div>
   </div>
 
   <!-- Best selling -->
 
-  <div class="container-fluid">
+  <div class="container-fluid" style="margin-bottom: 80px;margin-top: 60px;">
     <div class="section-title">
       <h2> <span> پرفروش ترین محصولات </span> </h2>
     </div>
