@@ -5,9 +5,12 @@
 <div class="container" style="margin-top: 50px;">
   <div class="row">
     <div id="slider" class="owl-carousel owl-theme">
-      <div class="item"> <img src="{{asset('img/s1.jpg')}}"> </div>
-      <div class="item"> <img src="{{asset('img/s2.jpg')}}"> </div>
-      <div class="item"> <img src="{{asset('img/s3.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/1.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/2.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/3.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/5.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/6.jpg')}}"> </div>
+      <div class="item"> <img src="{{asset('img/slider/7.jpg')}}"> </div>
     </div>
   </div>
 </div>
