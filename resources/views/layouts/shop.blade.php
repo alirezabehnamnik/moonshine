@@ -67,6 +67,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="discord://discord.com/users/554286075972026369"> <i class="fas fa-headset" aria-hidden="true"></i> پشتیبانی </a>
                     </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#contactus"> <i class="fas fa-phone" aria-hidden="true"></i> تماس با ما </a>
+                    </li>
                   </ul>
 
                   <!-- Right Side Of Navbar -->
