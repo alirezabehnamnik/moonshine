@@ -40,14 +40,3 @@
     @endguest
   </div>
 </div>
-<li class="nav-item">
-  <a class="nav-link" href="discord://discord.com/channels/748174182369460367/928412505540280351/928633103809912863"> <i
-      class="fas fa-book" aria-hidden="true"></i> قوانین </a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="discord://discord.com/users/554286075972026369"> <i class="fas fa-headset"
-      aria-hidden="true"></i> پشتیبانی </a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="#contactus"> <i class="fas fa-phone" aria-hidden="true"></i> تماس با ما </a>
-</li>
