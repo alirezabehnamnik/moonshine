@@ -37,7 +37,17 @@
           <li> <a href="https://steamid.pro/"> <i class="fab fa-steam" aria-hidden="true"></i> استیم آیدی </a> </li>
         </ul>
       </div>
-      <div class="offset-lg-5 col-lg-3 mt-4 text-left">
+      <div class="col-lg-4">
+        <div class="footer-title" id="contactus">
+          <span> تماس با ما </span>
+        </div>
+        <ul class="footer-list">
+          <li> <i class="far fa-clock" aria-hidden="true"></i> ساعات کاری: شنبه تا چهارشنبه 8 صبح تا 17 بعد از ظهر </li>
+          <li> <i class="fas fa-phone" aria-hidden="true"></i> تلفن: 09187137989 </li>
+          <li> <i class="far fa-at" aria-hidden="true"></i> ایمیل: info@moonshinerp.ir </li>
+        </ul>
+      </div>
+      <div class="offset-lg-1 col-lg-3 mt-4 text-left">
         <div class="row">
           <div class="col-lg-4">
             <img src="{{asset('img/namad/idpay.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
