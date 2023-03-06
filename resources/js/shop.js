@@ -147,7 +147,7 @@ $(document).ready(function() {
               }
               // If it's Select
               if (v.type == 'select') {
-                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ': <select id="selectList" onchange="updatePrice()" data-price="'+ v.price +'" class="form-control" name="select" '+ required +'> <option value="0"> هیچکدام </option> ';
+                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ': <select id="selectList" onchange="updatePrice(this)" data-price="'+ v.price +'" class="form-control" name="select" '+ required +'> <option value="0" data-price="0"> هیچکدام </option> ';
                 $.each(v.value, function(a, b) {
                     op += '<option data-price="'+ v.price[a] +'" value="' + b + '-' + v.id + '">' + b + ' (+' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price[a]) +' تومان) </option>';
                 });
@@ -157,16 +157,17 @@ $(document).ready(function() {
               // If it's Radio
               if (v.type == 'radio') {
                 op += '<div class="col-12 mb-3"> ' + required_star + v.name + ': ';
-                op += `<div class="form-check form-check-inline">
-                  <input class="form-check-input" onchange="updatePrice()" type="radio" name="radio" id="radio0" value="0" checked>
+                op += `</br> <div class="form-check form-check-inline">
+                  <input class="form-check-input" onchange="updatePrice(this)" type="radio" name="radio" id="radio0" value="0" checked>
                   <label class="form-check-label" for="radio0"> هیچکدام </label>
-                </div>`;
+                </div> </br>`;
                 $.each(v.value, function(a, b) {
                   op += `
                   <div class="form-check form-check-inline">
-                    <input class="form-check-input" onchange="updatePrice()" data-price="${v.price[a]}" type="radio" name="radio" id="radio${b}" value="${b}-${v.id}" ${required}>
+                    <input class="form-check-input" onchange="updatePrice(this)" data-price="${v.price[a]}" type="radio" name="radio" id="radio${b}" value="${b}-${v.id}" ${required}>
                     <label class="form-check-label" for="radio${b}">${b} (+ ${new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price[a])} تومان)</label>
                   </div>
+                  </br>
                   `;
                 });
                 op += `</div> <span class="text-danger" id="radio-error"></span>`;
@@ -174,13 +175,14 @@ $(document).ready(function() {
 
               // If it's checkbox
               if (v.type == 'checkbox') {
-                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ': ';
+                op += '<div class="col-12 mb-3"> ' + required_star + v.name + ': </br>';
                 $.each(v.value, function(a, b) {
                   op += `
                   <div class="mb-3 form-check form-check-inline">
-                    <input type="checkbox" name="checkbox[]" onchange="updatePrice()" data-price="${v.price[a]}" value="${b}-${v.id}" class="form-check-input price" id="check${b}" ${required}>
+                    <input type="checkbox" name="checkbox[]" onchange="updatePrice(this)" data-price="${v.price[a]}" value="${b}-${v.id}" class="form-check-input price" id="check${b}" ${required}>
                     <label class="form-check-label" for="check${b}"> ${b} (+ ${new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(v.price[a])} تومان) </label>
                   </div>
+                  </br>
                   `;
                 });
                 op += `</div> <span class="text-danger" id="checkbox-error"></span>`;

@@ -194,13 +194,14 @@
           <div class="row g-3">
             <div class="col-12">
               <label for="quantity" class="form-label"> <i class="fas fa-pencil" aria-hidden="true"></i> تعداد </label>
-              <input type="number" onchange="updatePrice()" min="1" max="10" value="1" name="quantity" class="form-control" id="quantity" required>
+              <input type="number" onchange="updatePrice('nothing')" min="1" max="10" value="1" name="quantity" class="form-control" id="quantity" required>
               <span class="text-danger" id="quantity-error"></span>
             </div>
 
             <div class="col-12" id="options">
 
             </div>
+            <input type="hidden" id="lastPlus">
 
             <div class="col-12">
               <label for="detailsInput" class="form-label"> <i class="fas fa-file-signature"></i> توضیحات (اختیاری) </label>
@@ -223,24 +224,25 @@
 </div>
 
 <script type="text/javascript">
-  function updatePrice() {
+  function updatePrice(e) {
     var finalPrice = $('#finalPrice').attr('data-price');
     var quantity = $('#quantity').val();
     finalPrice = +finalPrice * +quantity;
     // Select
-    var e = document.getElementById("selectList");
     if (e) {
       var val = e.options[e.selectedIndex].getAttribute('data-price');
       if (val != 0) {
         finalPrice = +val + +finalPrice;
+        $('#lastPlus').val(val);
+      } else {
+        finalPrice = +finalPrice - +$('#lastPlus').val();
       }
     }
     // Radio
     var radio = $('input[type=radio]:checked');
     if (radio.length > 0 && radio.val() != 0) {
-        console.log(radio.attr('data-price'),finalPrice)
       finalPrice = +radio.attr('data-price') + +finalPrice;
-        console.log(radio.attr('data-price'),finalPrice)
+      lastPlus = radio.attr('data-price');
     }
     // Checkbox
     var checkboxes = document.getElementsByName('checkbox[]');
@@ -250,9 +252,11 @@
         if (checkboxes[i].checked)
         {
             finalPrice = +finalPrice + +checkboxes[i].getAttribute('data-price');
+            lastPlus = checkboxes[i].getAttribute('data-price');
         }
     }
     $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(finalPrice) + ' تومان');
+    $('#finalPrice').attr('data-price', finalPrice);
   }
 
   function sortProducts(e) {

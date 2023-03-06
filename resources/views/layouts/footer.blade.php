@@ -50,7 +50,8 @@
       <div class="offset-lg-1 col-lg-3 mt-4 text-left">
         <div class="row">
           <div class="col-lg-4">
-            <img src="{{asset('img/namad/idpay.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
+            {{-- <img src="{{asset('img/namad/idpay.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%"> --}}
+            <script src="https://static.idpay.ir/trust.js?id=01GTCY874DAYFSYGKJNTE9AGYN&width=64%"></script>
           </div>
           <div class="col-lg-4">
               <img src="{{asset('img/namad/zarinpal.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
