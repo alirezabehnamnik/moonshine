@@ -16739,3 +16739,7 @@ input[type=range]:focus::-ms-fill-upper {
   border-radius: 50%;
   padding: 1px;
 }
+
+.product-box img {
+  border-radius: 7px;
+}

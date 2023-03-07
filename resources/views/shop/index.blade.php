@@ -127,7 +127,6 @@
               <option value="cheapest" {{request()->get('sort') == 'cheapest' ? 'selected' : ''}}> ارزان‌ترین </option>
               <option value="expensive" {{request()->get('sort') == 'expensive' ? 'selected' : ''}}> گران‌ترین </option>
             </select>
-          </form>
 
           </div>
         </div>
@@ -157,9 +156,9 @@
                           {{number_format($v->price)}} تومان
                         @endif
                       </span>
-                      <button class="btn fabutton btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
-                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                      </button>
+                      <a href="{{route('view.product', ['id' => $v->id, 'name' => $v->name])}}" class="btn fabutton btn-green">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -173,101 +172,15 @@
 
 </div>
 
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="title" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content modal-custom">
-      <form id="addToCardForm">
-
-        <div class="modal-header">
-          <h5 class="modal-title" id="title">  </h5>
-        </div>
-
-        <div class="modal-body">
-          <img src="" id="image" width="100%" alt="">
-          <br />
-          <br />
-          <p id="price"> </p>
-          <p id="details"></p>
-          <input type="hidden" id="product_id" name="product_id">
-          <input type="hidden" id="token" name="_token" value="{{ csrf_token() }}">
-
-          <div class="row g-3">
-            <div class="col-12">
-              <label for="quantity" class="form-label"> <i class="fas fa-pencil" aria-hidden="true"></i> تعداد </label>
-              <input type="number" onchange="updatePrice('nothing')" min="1" max="10" value="1" name="quantity" class="form-control" id="quantity" required>
-              <span class="text-danger" id="quantity-error"></span>
-            </div>
-
-            <div class="col-12" id="options">
-
-            </div>
-            <input type="hidden" id="lastPlus">
-
-            <div class="col-12">
-              <label for="detailsInput" class="form-label"> <i class="fas fa-file-signature"></i> توضیحات (اختیاری) </label>
-              <textarea name="name" class="form-control" rows="4" id="detailsInput"></textarea>
-              <span class="text-danger" id="details-error"></span>
-            </div>
-          </div>
-          <br />
-          <p id="finalPrice" data-price="" class="text-warning text-end"> </p>
-
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-danger" data-bs-dismiss="modal"> <i class="fas fa-times" aria-hidden="true"></i> لغو </button>
-          <button type="submit" class="btn btn-success"> <i class="fas fa-shopping-cart" aria-hidden="true"></i> افزودن به سبد خرید </button>
-        </div>
-    </form>
-    </div>
-  </div>
-</div>
+<br>
+<br>
+<br>
 
 <script type="text/javascript">
-  function updatePrice(e) {
-    var finalPrice = $('#finalPrice').attr('data-price');
-    var quantity = $('#quantity').val();
-    finalPrice = +finalPrice * +quantity;
-    // Select
-    if (e) {
-      var val = e.options[e.selectedIndex].getAttribute('data-price');
-      if (val != 0) {
-        finalPrice = +val + +finalPrice;
-        $('#lastPlus').val(val);
-      } else {
-        finalPrice = +finalPrice - +$('#lastPlus').val();
-      }
-    }
-    // Radio
-    var radio = $('input[type=radio]:checked');
-    if (radio.length > 0 && radio.val() != 0) {
-      finalPrice = +radio.attr('data-price') + +finalPrice;
-      lastPlus = radio.attr('data-price');
-    }
-    // Checkbox
-    var checkboxes = document.getElementsByName('checkbox[]');
-    var vals = 0;
-    for (var i=0, n=checkboxes.length;i<n;i++)
-    {
-        if (checkboxes[i].checked)
-        {
-            finalPrice = +finalPrice + +checkboxes[i].getAttribute('data-price');
-            lastPlus = checkboxes[i].getAttribute('data-price');
-        }
-    }
-    $('#finalPrice').html('<i class="fas fa-dollar" aria-hidden="true"></i> قیمت نهایی: ' + new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 3 }).format(finalPrice) + ' تومان');
-    $('#finalPrice').attr('data-price', finalPrice);
-  }
-
   function sortProducts(e) {
     let searchForm = $('#searchForm');
     searchForm.submit();
   }
 </script>
-
-<br>
-<br>
-<br>
-
 
 @endsection

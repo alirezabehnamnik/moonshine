@@ -30,6 +30,12 @@ Route::group(['prefix' => 'shop'] , function() {
     Route::get('/orders/{id}', [Controllers\Shop\IndexController::class, 'showOrder'])->name('show.order')->middleware('auth');
     // Route::get('search', [Controllers\Shop\IndexController::class, 'search'])->name('search');
 
+    // Product
+    Route::group(['prefix' => 'product'] , function(){
+      Route::get('/p/{id}', [Controllers\Shop\ProductController::class, 'product'])->name('view.product');
+      Route::post('/addToCart', [Controllers\Shop\ProductController::class, 'addToCart'])->name('addToCart.product')->middleware('auth');
+    });
+
     // Cart
     Route::group(['prefix' => 'cart', 'middleware' => 'auth'] , function(){
       Route::post('/add', [Controllers\Shop\IndexController::class, 'addToCart'])->name('add.cart');

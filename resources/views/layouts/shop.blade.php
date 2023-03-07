@@ -118,7 +118,11 @@
                                         <span class="item-quantity">
                                           @if ($v->options)
                                             @foreach (json_decode($v->options) as $k)
-                                              {{$v->Option($k->id)->name}}: {{$k->value}} (+{{number_format($k->price)}} تومان) <br />
+                                              {{$v->Option($k->id)->name}}:
+                                                @foreach ($k->data as $f)
+                                                  {{$f}} (+{{number_format($v->OptionPrice($k->id,$f))}}) @if (!$loop->last), @endif
+                                                @endforeach
+                                                <br />
                                             @endforeach
                                           @else
                                            -
@@ -135,8 +139,10 @@
                                           $pp = $v->Product->price * $v->quantity;
                                         }
                                         if ($v->options) {
-                                          foreach (json_decode($v->options) as $v) {
-                                            $pp = $pp + $v->price;
+                                          foreach (json_decode($v->options) as $d) {
+                                            foreach ($d->data as $q) {
+                                              $pp = $pp + $v->OptionPrice($d->id,$q);
+                                            }
                                           }
                                         }
                                         $price = $price + $pp;

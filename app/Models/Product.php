@@ -36,6 +36,8 @@ class Product extends Model
         $array = [
           'has_data' => 1,
           'name' => $q->name,
+          'type' => $q->type,
+          'required' => $q->required,
           'data' => array()
         ];
         foreach ($q->value as $k => $v) {
@@ -49,9 +51,12 @@ class Product extends Model
         $array = [
           'has_data' => 0,
           'name' => '-',
+          'type' => 'select',
+          'required' => 0,
           'data' => '-'
         ];
       }
       return $data = $array;
     }
+
 }
