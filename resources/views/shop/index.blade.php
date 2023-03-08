@@ -49,9 +49,9 @@
                           {{number_format($v->price)}} تومان
                         @endif
                       </span>
-                      <button class="btn fabutton btn-green showModal" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{$v->id}}" data-image="/img/products/{{$v->image}}">
-                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                      </button>
+                      <a href="{{route('view.product', ['id' => $v->id, 'name' => $v->name])}}" class="btn fabutton btn-green">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                      </a>
                     </div>
                   </div>
                 </div>
