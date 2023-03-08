@@ -57,7 +57,9 @@
               <img src="{{asset('img/namad/zarinpal.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
           </div>
           <div class="col-lg-4">
-            <img src="{{asset('img/namad/enamad.png')}}" alt="" data-bs-toggle="tooltip" data-bs-placement="top" width="100%">
+            <a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=328384&code=7rFrsP0T1Ifurr2ryxCD">
+              <img referrerpolicy="origin" src="https://Trustseal.eNamad.ir/logo.aspx?id=328384&code=7rFrsP0T1Ifurr2ryxCD" alt="" style="cursor:pointer" id="7rFrsP0T1Ifurr2ryxCD">
+            </a>
           </div>
         </div>
       </div>
