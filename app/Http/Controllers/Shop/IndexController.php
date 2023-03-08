@@ -14,6 +14,9 @@ use App\Models\Option;
 use App\Models\Cart;
 use App\Models\Order;
 
+use GuzzleHttp\Exception\RequestException;
+use Zarinpal\Zarinpal;
+
 class IndexController extends Controller
 {
     public function index(Request $request)
@@ -121,7 +124,7 @@ class IndexController extends Controller
       return view('shop.order', ['data' => $data]);
     }
 
-    public function saveOrder(Request $request)
+    public function saveOrder(Request $request, Zarinpal $zarinpal)
     {
       if (!$request->rules) {
         notify()->error('شما باید قوانین و شرایط خرید را مطالعه و بپذیرید.', 'خطا!');
@@ -138,8 +141,10 @@ class IndexController extends Controller
           $pp = $v->Product->price * $v->quantity;
         }
         if ($v->options) {
-          foreach (json_decode($v->options) as $f) {
-            $pp = $pp + $f->price;
+          foreach (json_decode($v->options) as $d) {
+            foreach ($d->data as $q) {
+              $pp = $pp + $v->OptionPrice($d->id,$q);
+            }
           }
         }
         $price = $price + $pp;
@@ -175,7 +180,57 @@ class IndexController extends Controller
           return redirect()->back();
         }
       } elseif ($request->gateway == 'zarinpal') {
-        dd('Zarinpal');
+        $payment = [
+            'callback_url' => route('zarin.callback'), // Required
+            'amount'       => $price*10,                    // Required
+            'description'  => 'a short description',   // Required
+        ];
+        $response = $zarinpal->request($payment);
+        $code = $response['data']['code'];
+        $message = $zarinpal->getCodeMessage($code);
+        if($code === 100) {
+          $authority = $response['data']['authority'];
+          $sql = Order::create([
+            'order_id' => $order_id,
+            'user_id' => Auth::user()->id,
+            'products' => $products,
+            'price' => $price,
+            'details' => $request->details,
+            'authority' => $authority,
+            'status' => 0,
+          ]);
+          return $zarinpal->redirect($authority);
+        }
+        notify()->error("${code}: ${message}",'خطا!');
+        return redirect()->back();
+      }
+    }
+
+    public function zarinCallBack(Request $request, Zarinpal $zarinpal)
+    {
+      $order = Order::where('authority', $request->Authority)->first();
+      if ($request->Status == 'OK') {
+        $price = $order->price;
+        $payment = [
+            'authority' => $request->Authority,
+            'amount'    => $price*10
+        ];
+        $response = $zarinpal->verify($payment);
+        $code = $response['data']['code'];
+        $message = $zarinpal->getCodeMessage($code);
+        if($code === 100) {
+            $order->update(['status' => 1]);
+            $cart = Cart::where('user_id', Auth::user()->id)->delete();
+            notify()->success('پرداخت با موقیت انجام شد.', 'موقیت آمیز');
+        } else {
+          $order->delete();
+          notify()->error("${code}: ${message}", 'خطا!');
+        }
+        return redirect('shop/order');
+      } else {
+        $order->delete();
+        notify()->error('خطایی در پرداخت رخ داده است! لطفا مجددا تلاش کنید.', 'خطا!');
+        return redirect('shop/order');
       }
     }
 
@@ -222,7 +277,7 @@ class IndexController extends Controller
       $order = Order::where('order_id', $req->get('order_id'))->update([
         'status' => 1,
       ]);
-      $card = Card::where('user_id', Auth::user()->id)->delete();
+      $cart = Cart::where('user_id', Auth::user()->id)->delete();
       notify()->success('پرداخت با موقیت انجام شد.', 'موقیت آمیز');
       return reidrect('/shop');
     }
