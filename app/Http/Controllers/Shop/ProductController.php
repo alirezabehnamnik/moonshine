@@ -30,12 +30,14 @@ class ProductController extends Controller
       }, ARRAY_FILTER_USE_KEY);
       if (!empty($resultArray)) {
         foreach ($resultArray as $k => $v) {
-          $oarr = explode('-',$k);
-          $arr = array(
-            'id' => $oarr[1],
-            'data' => $v
-          );
-          array_push($options,$arr);
+          if ($v[0] != 0) {
+            $oarr = explode('-',$k);
+            $arr = array(
+              'id' => $oarr[1],
+              'data' => $v
+            );
+            array_push($options,$arr);
+          }
         }
       }
       $sql = Cart::create([
