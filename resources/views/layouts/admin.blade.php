@@ -90,7 +90,15 @@
                 </a>
               </li>
 
+              <li>
+                <a href="{{route('admin_logout')}}">
+                  <i class="fas fa-sign-out text-danger" aria-hidden="true"></i>
+                  <span class="link_name text-danger"> خروج </span>
+                </a>
+              </li>
+
             </ul>
+
           </div>
           <section class="home-section">
             <!-- <div class="home-content">

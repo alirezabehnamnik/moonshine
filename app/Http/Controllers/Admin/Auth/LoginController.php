@@ -41,7 +41,7 @@ class LoginController extends Controller
 
         $request->session()->invalidate();
 
-        return redirect('/login');
+        return redirect('admin/login');
     }
 
      protected function guard() // And now finally this is our custom guard name
