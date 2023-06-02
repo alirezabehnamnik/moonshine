@@ -44,8 +44,10 @@
             $pp = $data->Product($v['id'])->price * $v['qty'];
           }
           if ($v['options']) {
-            foreach (json_decode($v['options']) as $f) {
-              $pp = $pp + $f->price;
+            foreach (json_decode($v['options']) as $d) {
+              foreach ($d->data as $q) {
+                $pp = $pp + $data->OptionPrice($d->id,$q);
+              }
             }
           }
         @endphp
@@ -65,8 +67,12 @@
           </div>
           <div class="col item">
             @if ($v['options'])
-              @foreach (json_decode($v['options']) as $o)
-                {{$data->Option($o->id)->name}}: {{$o->value}} (+{{number_format($o->price)}} تومان) <br />
+              @foreach (json_decode($v['options']) as $k)
+                {{$data->Option($k->id)->name}}:
+                @foreach ($k->data as $f)
+                  {{$f}} (+{{number_format($data->OptionPrice($k->id,$f))}}) @if (!$loop->last), @endif
+                @endforeach
+                @if (!$loop->last) <hr> @endif
               @endforeach
             @else
               -

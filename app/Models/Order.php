@@ -51,4 +51,11 @@ class Order extends Model
         return '<span class="text-danger"> لغو شده </span>';
       }
     }
+
+    public function OptionPrice($id,$name)
+    {
+      $option = Option::find($id);
+      $index = array_search($name,$option->value);
+      return $option->price[$index];
+    }
 }
