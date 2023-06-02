@@ -83,6 +83,10 @@ class ProductsController extends Controller
         $request['is_top'] = 0;
       }
 
+      if (!$request->enabled) {
+        $request['enabled'] = 0;
+      }
+
       $request['tags'] = explode(',', substr_replace($request->tags ,"", -1));
 
       if ($request->image2) {

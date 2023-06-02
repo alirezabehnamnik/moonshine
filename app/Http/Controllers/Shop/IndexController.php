@@ -23,11 +23,11 @@ class IndexController extends Controller
     {
       if ($request->all()) {
         if ($request->sort == 'cheapest') {
-          $products = Product::whereBetween('price', [$request->pr1, $request->pr2])->orderBy('price', 'ASC');
+          $products = Product::where('enabled', 1)->whereBetween('price', [$request->pr1, $request->pr2])->orderBy('price', 'ASC');
         } elseif ($request->sort == 'expensive') {
-          $products = Product::whereBetween('price', [$request->pr1, $request->pr2])->orderBy('price', 'DESC');
+          $products = Product::where('enabled', 1)->whereBetween('price', [$request->pr1, $request->pr2])->orderBy('price', 'DESC');
         } else {
-          $products = Product::whereBetween('price', [$request->pr1, $request->pr2]);
+          $products = Product::where('enabled', 1)->whereBetween('price', [$request->pr1, $request->pr2]);
         }
 
         if ($request->name) {
@@ -40,9 +40,9 @@ class IndexController extends Controller
 
         $products = $products->get();
       } else {
-        $products = Product::get();
+        $products = Product::where('enabled', 1)->get();
       }
-      $mostSelling = Product::where('is_top', 1)->get();
+      $mostSelling = Product::where('enabled', 1)->where('is_top', 1)->get();
       $categories = Category::orderBy('order', 'ASC')->get();
       return view('shop.index', ['products' => $products, 'mostSelling' => $mostSelling, 'categories' => $categories]);
     }

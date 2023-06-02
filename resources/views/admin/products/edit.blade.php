@@ -7,7 +7,7 @@
     <div class="card card-custom">
       <h5 class="card-header"> <i class="fas fa-edit" aria-hidden="true"></i> ویرایش محصول </h5>
       <div class="card-body">
-        <form method="POST" action="{{ route('save.edit.product', ['id' => $data->id, 'imgName' => $data->image]) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('save.edit.product', ['id' => $data->id]) }}" enctype="multipart/form-data">
         @csrf
 
         <div class="mb-3">
@@ -72,6 +72,11 @@
           <label for="off" class="form-label"> <i class="fas fa-percent" aria-hidden="true"></i> تخفیف </label>
           <input type="number" value="{{$data->off == 0 ? '' : $data->off}}" min="0" max="100" name="off" class="form-control" id="off" aria-describedby="offHelp">
           <div id="offHelp" class="form-text"> بین 1 تا 100 درصد تخفیف را وارد کنید </div>
+        </div>
+
+        <div class="mb-3 form-check form-switch">
+          <input type="checkbox" name="enabled" value="1" class="form-check-input" id="enabled" {{$data->enabled ? 'checked' : ''}}>
+          <label class="form-check-label" for="enabled"> محصول فعال است؟ </label>
         </div>
 
         <hr class="v2">

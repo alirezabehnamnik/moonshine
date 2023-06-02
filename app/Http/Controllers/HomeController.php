@@ -17,7 +17,7 @@ class HomeController extends Controller
 
     public function index()
     {
-        $mostSelling = Product::where('is_top', 1)->get();
+        $mostSelling = Product::where('enabled', 1)->where('is_top', 1)->get();
         return view('home', ['mostSelling' => $mostSelling]);
     }
 
