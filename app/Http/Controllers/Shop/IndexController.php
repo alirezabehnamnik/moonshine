@@ -135,6 +135,10 @@ class IndexController extends Controller
       $price = 0;
       $products = array();
       foreach ($cart as $v) {
+        if ($v->quantity < 1) {
+          notify()->error('تعداد محصول نمی تواند کمتر از 1 باشد!', 'خطا!');
+          return redirect()->back();
+        }
         if ($v->Product->off) {
           $pp = ($v->Product->price - (($v->Product->price * $v->Product->off) / 100)) * $v->quantity;
         } else {

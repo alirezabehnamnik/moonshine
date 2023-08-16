@@ -25,7 +25,7 @@ class ProductController extends Controller
     public function addToCart(Request $request)
     {
       $options = array();
-      if ($request['quantity'] <= 0) {
+      if ($request['quantity'] < 1) {
         notify()->error('تعداد محصول نمی تواند کمتر از 1 باشد!', 'خطا!');
         return redirect()->back();
       }
