@@ -43,8 +43,8 @@
         </div>
         <ul class="footer-list">
           <li> <i class="far fa-clock" aria-hidden="true"></i> ساعات کاری: شنبه تا چهارشنبه 8 صبح تا 17 بعد از ظهر </li>
-          <li> <i class="fas fa-phone" aria-hidden="true"></i> تلفن: 09187137989 </li>
-          <li> <i class="far fa-at" aria-hidden="true"></i> ایمیل: info@moonshinerp.ir </li>
+          <li> <i class="fas fa-phone" aria-hidden="true"></i> تلفن: +989370827288 </li>
+          <li> <i class="far fa-at" aria-hidden="true"></i> ایمیل: alirezabehnamnik@gmail.com </li>
         </ul>
       </div>
       <div class="offset-lg-1 col-lg-3 mt-4 text-left">
@@ -67,7 +67,7 @@
     <br>
     <div class="row">
       <div class="col-lg-12">
-        <div class="cp"> طراحی با <i class="fas fa-heart fa-beat" style="color: #ff3b3b;" aria-hidden="true"></i> توسط تیم <span style="color: #ff3b3b;">MoonShine</span>. تمامی حقوق محفوظ است. </div>
+        <div class="cp"> طراحی با <i class="fas fa-heart fa-beat" style="color: #ff3b3b;" aria-hidden="true"></i> توسط <span style="color: #ff3b3b;"> Alireza Behnamnik </span>. تمامی حقوق محفوظ است. </div>
       </div>
     </div>
   </div>
