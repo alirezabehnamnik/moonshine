@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use App\Models\Order;
+use App\Models\CasVipBuyers;
 
 class OrdersController extends Controller
 {
@@ -21,13 +22,31 @@ class OrdersController extends Controller
       return view('admin.orders.single', ['data' => $data]);
     }
 
-    public function orderResponse($id,$status)
+    public function orderResponse(Request $request, $id, $status)
     {
-      $sql = Order::find($id)->update(['status' => $status]);
-      if ($sql) {
+      $amount = $request->input('amount', 0);
+      $sql = Order::find($id);
+
+      if (!$sql) {
+        notify()->preset('error');
+        return redirect()->back();
+      }
+
+      $update = $sql->update(['status' => $status]);
+
+      if ($status == 2 && $amount > 0) {
+        CasVipBuyers::create([
+          'tbx_id' => $sql->order_id,
+          'amount' => $amount,
+          'used' => 0
+        ]);
+      }
+
+      if ($update) {
         notify()->success('وضعیت سفارش با موفقیت بروزرسانی شد.', 'موفقیت آمیز');
         return redirect()->back();
       }
+
       notify()->preset('error');
       return redirect()->back();
     }

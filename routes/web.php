@@ -17,6 +17,12 @@ use App\Http\Controllers;
 
 Auth::routes();
 
+Route::get('/clear-cache', function () {
+  Artisan::call('config:clear');
+  Artisan::call('config:cache');
+  return 'Done';
+});
+
 // Index
 Route::get('/', [Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/profile', [Controllers\HomeController::class, 'profile'])->name('profile');
@@ -104,7 +110,7 @@ Route::group(['prefix' => 'admin'] , function(){
   Route::group(['prefix' => 'orders', 'middleware' => 'admin'] , function(){
     Route::get('/', [Controllers\Admin\OrdersController::class, 'index'])->name('orders');
     Route::get('/d/{id}', [Controllers\Admin\OrdersController::class, 'show'])->name('admin.show.order');
-    Route::get('/r/{id}-{status}', [Controllers\Admin\OrdersController::class, 'orderResponse'])->name('admin.order.response');
+    Route::post('/r/{id}-{status}', [Controllers\Admin\OrdersController::class, 'orderResponse'])->name('admin.order.response');
   });
 
 });
