@@ -1,64 +1,233 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+<h1 align="center">🛒 MoonShine – Laravel Game Shop & Payment System</h1>
 
 <p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>A lightweight Laravel-based digital shop for selling game items, VIP packages, and Steam-related services.</strong><br>
+  <em>Published as a portfolio project. Not licensed for commercial or production use.</em>
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/Framework-Laravel-red?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Language-PHP%20%7C%20MySQL-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Frontend-Blade%20%7C%20Bootstrap-blueviolet?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Payments-Zarinpal-success?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Status-Showcase%20Only-yellow?style=for-the-badge">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**MoonShine** is a lightweight web shop built with Laravel, designed for selling digital gaming items, VIP subscriptions, and Steam-related services.  
+The platform includes a full shop flow, cart system, order management, payment integration, and an admin dashboard.
 
-## Learning Laravel
+This repository is released **exclusively as a portfolio project** to demonstrate Laravel development, backend structure, and payment gateway integration.  
+It is **not licensed for commercial or production use**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✨ Features
 
-## Laravel Sponsors
+### 🛒 Shop System
+- Product listing with price, description, and images  
+- Product categories  
+- Single product page  
+- Add to cart  
+- Update item quantity  
+- User-specific shopping cart  
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 🧺 Cart System
+- Add items with validation  
+- Remove items  
+- Update quantity  
+- User-protected operations  
 
-### Premium Partners
+### 📦 Order System
+- Create orders  
+- Price calculation  
+- Store payment authority ID  
+- Order status (paid / unpaid)  
+- User order history  
+- Prevent users from accessing others’ orders  
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### 💳 Payment Gateway (Zarinpal)
+- Create payment request  
+- Callback handling  
+- Payment verification  
+- Update order status  
+- Clear cart after successful payment  
 
-## Contributing
+### 🔐 Authentication
+- Login / Register  
+- User profile page  
+- Password update  
+- VIP system using a dedicated model  
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 🛠 Admin Panel
+- Manage users  
+- Manage products  
+- Manage categories  
+- Manage orders  
+- Update user status, VIP, balance, etc.  
 
-## Code of Conduct
+### 🔔 Notifications
+- System notifications using `laravel-notify`  
+- Success / error messages across the shop  
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🛠 Tech Stack
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Category | Technology |
+|----------|------------|
+| Backend | Laravel 9 (PHP 8) |
+| Frontend | Blade + Bootstrap |
+| Database | MySQL |
+| Payment | Zarinpal REST API |
+| Packages | laravel-notify, zarinpal |
+| Auth | Laravel UI |
+| Encoding | UTF8MB4 (Persian-friendly) |
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🧱 Architecture (Simplified)
+
+```text
+MoonShine/
+ ├── app/
+ │   ├── Models/
+ │   │   ├── Product.php
+ │   │   ├── Category.php
+ │   │   ├── Order.php
+ │   │   ├── Cart.php
+ │   │   ├── Admin.php
+ │   │   └── CasVipBuyers.php
+ │   ├── Http/
+ │   │   └── Controllers/
+ │   │       ├── Shop/
+ │   │       ├── Admin/
+ │   │       └── Auth/
+ ├── resources/
+ │   └── views/
+ │       ├── shop/
+ │       ├── admin/
+ │       └── auth/
+ ├── public/
+ ├── routes/
+ │   └── web.php
+ ├── database/
+ │   ├── migrations/
+ │   └── seeders/
+ ├── README.md
+ └── .env.example
+```
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+> This project is intended for local development and review only.  
+> Not suitable for production deployment.
+
+### Requirements
+- PHP 8  
+- Composer  
+- MySQL  
+- Git  
+
+---
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/alirezabehnamnik/moonshine.git
+cd moonshine
+```
+
+---
+
+### 2️⃣ Create a new `.env` file
+
+```bash
+cp .env.example .env
+```
+
+---
+
+### 3️⃣ Install dependencies
+
+```bash
+composer install
+```
+
+---
+
+### 4️⃣ Generate application key
+
+```bash
+php artisan key:generate
+```
+
+---
+
+### 5️⃣ Run migrations
+
+```bash
+php artisan migrate
+```
+
+---
+
+### 6️⃣ Seed optional data (if available)
+
+```bash
+php artisan db:seed
+```
+
+---
+
+### 7️⃣ Start the development server
+
+```bash
+php artisan serve
+```
+
+```
+http://localhost:8000
+```
+
+---
+
+## 🧹 Useful Artisan Commands
+
+```bash
+php artisan migrate:fresh
+php artisan optimize
+php artisan config:clear
+php artisan route:list
+```
+
+---
+
+## ⚠ License & Usage Restrictions
+
+This project is **NOT open-source** and is provided strictly for **portfolio and educational purposes**.
+
+You MAY NOT:
+- Use commercially  
+- Deploy publicly  
+- Resell or redistribute  
+- Use in real-world products  
+
+You MAY:
+- Read the code  
+- Learn from it  
+- Use for interviews  
+
+---
+
+## 👤 Author
+
+**Alireza Behnamnik**  
+Full Stack Developer  
+Email: info@Alirezabehnamnik.com  
+Portfolio: https://Alirezabehnamnik.com

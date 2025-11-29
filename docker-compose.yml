@@ -1,6 +1,6 @@
 services:
   app:
-    image: php-laravel:8.1
+    image: reysa96/php-laravel:8.1
     container_name: moonshine_app
     working_dir: /var/www
     volumes:
@@ -30,7 +30,7 @@ services:
     ports:
       - "3307:3306"
     volumes:
-      - dbdata:/var/lib/mysql
+      - moonshine_dbdata:/var/lib/mysql
   node:
     image: node:16
     working_dir: /var/www
@@ -40,4 +40,4 @@ services:
     depends_on:
       - app
 volumes:
-  dbdata:
+  moonshine_dbdata:
