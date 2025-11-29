@@ -163,11 +163,11 @@ class IndexController extends Controller
       }
       if ($request->gateway == 'idpay') {
         $response = Http::withHeaders([
-        'X-API-KEY' => '53890425-19e3-4ad3-95d1-734ec2618e31',
+        'X-API-KEY' => env('idpay_api'),
         ])->post('https://api.idpay.ir/v1.1/payment', [
           'order_id' => $order_id,
           'amount' => $price * 10,
-          'callback' => 'http://moonshinerp.ir/shop/order/callback',
+          'callback' => env('idpay_api_callback'),
         ]);
         if ($response->successful()) {
           $sql = Order::create([
